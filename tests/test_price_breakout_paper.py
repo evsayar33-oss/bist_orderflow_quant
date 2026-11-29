@@ -1,7 +1,10 @@
 import copy
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import unittest
 import pandas as pd
-from research.price_breakout_paper import new_state, step, picks, score, last_completed_weekday, asof_monthly_snapshot
+from research.price_breakout_paper import new_state, step, picks, score, last_completed_weekday, asof_monthly_snapshot, qualified_signal, run
 
 
 class PaperLedgerTests(unittest.TestCase):
@@ -20,6 +23,36 @@ class PaperLedgerTests(unittest.TestCase):
         date, rows = asof_monthly_snapshot(frame, "2026-11-01")
         self.assertIsNone(date)
         self.assertIsNone(rows)
+
+    @staticmethod
+    def cohort(date, n):
+        import config as C
+        return pd.DataFrame({
+            "tarih": pd.Timestamp(date), "ticker": [f"T{i}" for i in range(n)],
+            "composite": list(range(n)), "sector": [f"S{i%5}" for i in range(n)],
+            "med_value_traded": C.MIN_MEDIAN_VALUE_TRADED_TL + 1,
+            **{column: list(range(n)) for column in
+               ("f_mom_12_1", "f_roe", "f_earnings_yield", "f_high_52w", "f_trend_consistency")}
+        })
+
+    def test_sparse_snapshot_does_not_mask_prior_valid_cohort(self):
+        frame = pd.concat([self.cohort("2026-11-03", 20), self.cohort("2026-11-04", 2),
+                           self.cohort("2026-11-06", 20)])
+        date, picks_by_strategy, reason = qualified_signal(frame, "2026-11-05")
+        self.assertEqual(date, pd.Timestamp("2026-11-03"))
+        self.assertEqual(len(picks_by_strategy["baseline"]), 5)
+        self.assertIsNone(reason)
+
+    def test_no_state_or_clock_started_by_sparse_current_month(self):
+        frame = pd.concat([self.cohort("2026-10-30", 20), self.cohort("2026-11-02", 2)])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "paper_state.json"
+            with patch("research.price_breakout_paper.load_monthly_snapshots", return_value=frame), \
+                 patch("research.price_breakout_paper.last_completed_weekday", return_value="2026-11-27"), \
+                 patch("research.price_breakout_paper.download_history") as download:
+                run(out)
+            self.assertFalse(out.exists())
+            download.assert_not_called()
 
     def test_calendar_cutoff_survives_delayed_cron(self):
         scenarios = [

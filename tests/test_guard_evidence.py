@@ -19,6 +19,37 @@ from portfolio import new_portfolio
 from safety_orders import enforce_pending_gate
 
 
+class MonthlySourceCoverageTests(unittest.TestCase):
+    def test_sparse_current_universe_does_not_consume_month(self):
+        from unittest.mock import patch
+        from main import monthly_review
+        import config as C
+        day = pd.Timestamp("2026-11-02")
+        state = {"portfolio": new_portfolio(day), "model": {}}
+        original_month = state["portfolio"].get("last_rebalance_month")
+        snap = pd.DataFrame({"ticker": ["AAA", "BBB"], "value_traded": [2, 1]})
+        old = pd.DataFrame({"ticker": [f"OLD{i}" for i in range(C.MIN_CROSS_SECTION)],
+                            "tarih": day - pd.Timedelta(days=60), "fwd_ret": np.nan})
+        bars = pd.DataFrame({"open": [1.], "close": [1.], "volume": [1.]}, index=[day])
+        history = {t: bars for t in old["ticker"]}
+        history.update({t: bars for t in snap["ticker"]})
+        scored = pd.DataFrame({"ticker": ["AAA", "BBB"]})
+        with patch("main.load_monthly_snapshots", return_value=old), \
+             patch("main.resolve_labels", return_value=old), patch("main.run_learning"), \
+             patch("main.calibrate"), patch("main.ic_stats"), \
+             patch("main.price_factors_at", return_value=scored), \
+             patch("main.score_universe", return_value=(scored, {"n_scored": 2})), \
+             patch("main.plan_tranche") as plan, patch("main.save_monthly_snapshots") as save:
+            review, picks = monthly_review(state, {}, snap, day, None, None, {}, {},
+                                           lambda *args: history)
+        self.assertEqual(review["status"], "INSUFFICIENT_CURRENT_CROSS_SECTION")
+        self.assertEqual(review["n_scored"], 2)
+        self.assertEqual(picks, [])
+        self.assertEqual(state["portfolio"].get("last_rebalance_month"), original_month)
+        plan.assert_not_called()
+        save.assert_not_called()
+
+
 class GuardParityTests(unittest.TestCase):
     @staticmethod
     def portfolio():
