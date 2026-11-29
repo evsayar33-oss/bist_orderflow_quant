@@ -76,6 +76,7 @@ def picks(frame, name, n=5):
     if len(f) < n:
         raise ValueError("INSUFFICIENT_LIQUID_NAMES")
     f["_score"] = score(f, name)
+    f = f[np.isfinite(f["_score"])].copy()
     f = f.sort_values(["_score", "ticker"], ascending=[False, True])
     result, sectors = [], {}
     for _, r in f.iterrows():
@@ -198,39 +199,54 @@ def asof_monthly_snapshot(snapshots: pd.DataFrame, cutoff: str):
     return signal_date, eligible[eligible["tarih"] == signal_date]
 
 
+def qualified_signal(snapshots, cutoff):
+    """Select a complete same-month cohort known before this session.
+
+    A later incomplete snapshot cannot invalidate an earlier eligible cohort.
+    Never use a previous month's or a future snapshot as today's cohort.
+    """
+    if snapshots.empty:
+        return None, None, "NO_PERSISTED_MONTHLY_SNAPSHOTS"
+    eligible = snapshots.loc[
+        (snapshots["tarih"] < pd.Timestamp(cutoff))
+        & (snapshots["tarih"].dt.strftime("%Y-%m") == cutoff[:7])
+    ]
+    reasons = []
+    for stamp, frame in sorted(eligible.groupby("tarih"), key=lambda item: item[0], reverse=True):
+        try:
+            return stamp, {name: picks(frame, name) for name in STRATEGIES}, None
+        except ValueError as exc:
+            reasons.append(str(exc))
+    return None, None, reasons[0] if reasons else "NO_PRIOR_SAME_MONTH_SNAPSHOT"
+
+
 def run(output):
     path = Path(output)
     state = json.loads(path.read_text()) if path.exists() else None
     now = pd.Timestamp.now(tz="Europe/Istanbul")
     cutoff = last_completed_weekday(now)
-    # The actual provider session dates below remain authoritative.
     snapshots = load_monthly_snapshots()
-    if snapshots.empty:
-        raise ValueError("NO_PERSISTED_MONTHLY_SNAPSHOTS")
-    snapshots["tarih"] = pd.to_datetime(snapshots["tarih"]).dt.normalize()
-    # If a late runner executes after a new snapshot is published, select the
-    # most recent snapshot available AS OF this eligible session, not the
-    # future snapshot. Never generate orders from later knowledge.
-    latest_signal, latest = asof_monthly_snapshot(snapshots, cutoff)
-    current_month = cutoff[:7]
-    if state is None and latest is None:
-        print("PAPER_WAITING_FOR_ELIGIBLE_MONTHLY_SNAPSHOT: " + cutoff)
+    if not snapshots.empty:
+        snapshots["tarih"] = pd.to_datetime(snapshots["tarih"]).dt.normalize()
+    signal_date, cohort, shortage = qualified_signal(snapshots, cutoff)
+    if shortage:
+        print("PAPER_WAITING_FOR_QUALIFIED_MONTHLY_SNAPSHOT: " + cutoff + " " + shortage)
+    if state is None and cohort is None:
+        # Do not start the 90-day measurement clock on invalid source data.
         return
     if state is None:
-        # Starting now, not replaying any previous trading day.
         state = new_state(cutoff)
     if cutoff > state["end_after"]:
         print("PAPER_WINDOW_COMPLETE")
         return
-    # Daily replay only of sessions after the last committed observation.
-    symbols = sorted(set(t for b in state["books"].values() for t in
-                         (list(b["shares"]) + (b["pending"] or []))))
-    if latest is not None:
-        symbols = sorted(set(symbols) | set(latest["ticker"].astype(str)))
+    symbols = set(t for b in state["books"].values() for t in
+                  (list(b["shares"]) + (b["pending"] or [])))
+    if cohort:
+        symbols.update(t for names in cohort.values() for t in names)
     if not symbols:
-        raise ValueError("NO_TICKERS_TO_PRICE")
+        return
     start = state["last_day"] or state["start"]
-    hist = download_history(symbols, start=start, min_rows=1)
+    hist = download_history(sorted(symbols), start=start, min_rows=1)
     if not hist:
         raise ValueError("NO_DAILY_PRICES")
     sessions = sorted(set().union(*(set(pd.to_datetime(g.index).strftime("%Y-%m-%d")) for g in hist.values())))
@@ -247,9 +263,11 @@ def run(output):
                 r = g.loc[pd.Timestamp(day)]
                 bars[ticker] = {"open": float(r["open"]), "close": float(r["close"])}
         signal = None
-        if latest is not None and day > latest_signal.strftime("%Y-%m-%d"):
-            if all(state["books"][f"{n}_1pct"]["last_signal_month"] != current_month for n in STRATEGIES):
-                signal = {name: picks(latest, name) for name in STRATEGIES}
+        # Existing frozen pending orders may be marked during catch-up, but
+        # today's choice must never be backdated to an unobserved session.
+        if cohort is not None and day == cutoff:
+            if all(book["last_signal_month"] != day[:7] for book in state["books"].values()):
+                signal = cohort
         state = step(state, day, bars, signal)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")

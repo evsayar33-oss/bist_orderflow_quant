@@ -195,11 +195,18 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
     state["model"]["ic_live_3m"] = ic_stats(snaps, "fwd_3m")
 
     price_f = price_factors_at(wide, index_close, today)
+    if price_f.empty:
+        return {"status": "NO_FACTORS", "n_scored": 0}, []
     price_f = price_f[price_f["ticker"].isin(universe)]
     fund = snap[[c for c in FUND_COLS if c in snap.columns]].copy()
     frame, info = score_universe(price_f, fund, state, cpi_stats, state.get("sector_map"))
     if frame.empty:
         return {"status": "NO_FACTORS", **info}, []
+    # History for unresolved OLD tickers can pass the download gate while
+    # the actual CURRENT cross-section has too few usable factor rows.
+    # Never consume the monthly review or change pending orders in that case.
+    if frame["ticker"].nunique() < C.MIN_CROSS_SECTION:
+        return {"status": "INSUFFICIENT_CURRENT_CROSS_SECTION", **info}, []
     chg = None if intraday else snap.set_index("ticker")["change_pct"]
     state.pop("active_strategy", None)
     conf_prior = (research or {}).get(C.CONFIDENCE_FILE_KEY) if isinstance(research, dict) else None
@@ -400,6 +407,13 @@ def run(force: bool = False, today=None, fetch=MD.fetch_snapshot, hist_fn=MD.dow
     review, top = None, []
     state["_no_inflation"] = cpi_stats.get("expected_12m_pct") is None
     review_month = (as_of or today).strftime("%Y-%m")
+    # Recover months committed before the current-cross-section guard.
+    # Keep existing holding/order risk controls; retry the review, not a fill.
+    if (pf.get("last_rebalance_month") == review_month
+            and lr.get("status") == "OK"
+            and isinstance(lr.get("n_scored"), (int, float))
+            and lr["n_scored"] < C.MIN_CROSS_SECTION):
+        pf["last_rebalance_month"] = None
     if pf.get("last_rebalance_month") != review_month:
         review, top = monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, guard, hist_fn, as_of=as_of,
                                      bm=bm, crate=crate)
