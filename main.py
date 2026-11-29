@@ -163,6 +163,60 @@ def gold_bar_today(bm, today):
                         index=[GOLD_TICKER])
 
 
+def factor_source_coverage(hist, universe, today):
+    """Count exactly the observed cross-section entering the existing factor gate."""
+    reasons={}
+    if not hist:
+        return {t:"SOURCE_MISSING" for t in universe}
+    wide=wide_from_history(hist)["close"]
+    pos=wide.index.searchsorted(pd.Timestamp(today),side="right")-1
+    for t in universe:
+        if t not in wide:
+            reasons[t]="SOURCE_MISSING"
+        elif pos < 0 or wide.index[pos].normalize()!=pd.Timestamp(today).normalize() or not np.isfinite(wide[t].iloc[pos]):
+            reasons[t]="LATEST_SESSION_MISSING"
+        elif pos<C.MIN_HISTORY_SESSIONS or int(np.isfinite(wide[t].iloc[pos-252:pos+1]).sum())<240:
+            reasons[t]="INSUFFICIENT_HISTORY"
+        else:
+            reasons[t]="FACTOR_WINDOW_READY"
+    return reasons
+
+
+def recover_monthly_history(hist, universe, today, start, state, loader):
+    """Bounded same-provider retry of only absent/incomplete whole series."""
+    before=factor_source_coverage(hist,universe,today)
+    pending=[t for t in universe if before[t]!="FACTOR_WINDOW_READY"]
+    # Persistent rotation prevents recently listed or unavailable names from
+    # consuming the same retry allowance on every closed-session review.
+    cursor=int(state.get("history_recovery_cursor",0) or 0)%max(1,len(pending))
+    selected=(pending[cursor:]+pending[:cursor])[:48]
+    recovery_error=None
+    if len(universe)>=C.MIN_CROSS_SECTION and sum(v=="FACTOR_WINDOW_READY" for v in before.values())<C.MIN_CROSS_SECTION and selected:
+        state["history_recovery_cursor"]=(cursor+len(selected))%len(pending)
+        try:
+            retry=loader(selected,start,min_rows=1,batch_size=8,threaded=False)
+        except Exception as exc:
+            recovery_error=type(exc).__name__
+            retry={}
+        for t,g in retry.items():
+            if t not in selected or g.empty:
+                continue
+            g=g[g.index<=today]
+            old=hist.get(t)
+            # Source-native whole series only. Never splice adjusted prices
+            # from two downloads or replace an intact series with a shorter one.
+            if not g.empty and (old is None or (len(g)>=len(old) and g.index[-1]>=old.index[-1])):
+                hist[t]=g
+    else:
+        selected=[]
+    after=factor_source_coverage(hist,universe,today)
+    return {"requested":len(universe),"attempted_recovery":len(selected),
+            "before":{str(k):int(v) for k,v in pd.Series(list(before.values())).value_counts().items()},
+            "after":{str(k):int(v) for k,v in pd.Series(list(after.values())).value_counts().items()},
+            "recovered_factor_windows":sum(before[t]!="FACTOR_WINDOW_READY" and after[t]=="FACTOR_WINDOW_READY" for t in universe),
+            "source":"YAHOO_ADJUSTED_WHOLE_SERIES_ONLY","recovery_error":recovery_error}
+
+
 def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, guard, hist_fn, as_of=None,
                    bm=None, crate=None):
     """`as_of` = last COMPLETED session (used by intraday refresh runs: no partial bars)."""
@@ -183,8 +237,16 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
     hist = hist_fn(sorted(set(universe) | set(unresolved)), str(start.date()))
     hist = {t: g[g.index <= today] for t, g in hist.items()}
     hist = {t: g for t, g in hist.items() if len(g)}
+    # Retry the original provider in smaller serial groups only on a live
+    # monthly review. Injected/synthetic loaders retain their existing behavior.
+    if hist_fn is MD.download_history:
+        source_coverage=recover_monthly_history(hist,universe,today,str(start.date()),state,hist_fn)
+    else:
+        counts=pd.Series(list(factor_source_coverage(hist,universe,today).values())).value_counts()
+        source_coverage={"requested":len(universe),"attempted_recovery":0,
+                        "after":{str(k):int(v) for k,v in counts.items()}}
     if len(hist) < C.MIN_CROSS_SECTION:
-        return {"status": "HISTORY_UNAVAILABLE", "n_hist": len(hist)}, []
+        return {"status": "HISTORY_UNAVAILABLE", "n_hist": len(hist),"factor_source_coverage":source_coverage}, []
     wide = wide_from_history(hist)
     snaps = resolve_labels(snaps, wide, cpi, index_close, bm, crate)
 
@@ -196,10 +258,11 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
 
     price_f = price_factors_at(wide, index_close, today)
     if price_f.empty:
-        return {"status": "NO_FACTORS", "n_scored": 0}, []
+        return {"status": "NO_FACTORS", "n_scored": 0,"factor_source_coverage":source_coverage}, []
     price_f = price_f[price_f["ticker"].isin(universe)]
     fund = snap[[c for c in FUND_COLS if c in snap.columns]].copy()
     frame, info = score_universe(price_f, fund, state, cpi_stats, state.get("sector_map"))
+    info["factor_source_coverage"]=source_coverage
     if frame.empty:
         return {"status": "NO_FACTORS", **info}, []
     # History for unresolved OLD tickers can pass the download gate while

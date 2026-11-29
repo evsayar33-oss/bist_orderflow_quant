@@ -20,6 +20,39 @@ from safety_orders import enforce_pending_gate
 
 
 class MonthlySourceCoverageTests(unittest.TestCase):
+    def test_bounded_history_retry_without_synthetic_or_spliced_prices(self):
+        from main import recover_monthly_history
+        import config as C
+        days=pd.bdate_range("2025-01-01",periods=280)
+        day=days[-1]
+        full=pd.DataFrame({"open":np.arange(280)+10.,"close":np.arange(280)+10.,"volume":100.},index=days)
+        universe=[f"X{i:03d}" for i in range(100)]
+        hist={universe[0]:full.copy(),universe[1]:full.iloc[:-1].copy()}
+        state={}
+        calls=[]
+        def loader(symbols,start,**kw):
+            calls.append(symbols)
+            self.assertEqual(kw["batch_size"],8)
+            self.assertFalse(kw["threaded"])
+            return {universe[1]:full.copy()} if universe[1] in symbols else {}
+        audit=recover_monthly_history(hist,universe,day,"2025-01-01",state,loader)
+        self.assertEqual(audit["recovered_factor_windows"],1)
+        self.assertLessEqual(len(calls[0]),48)
+        self.assertEqual(audit["after"]["FACTOR_WINDOW_READY"],2)
+        recover_monthly_history(hist,universe,day,"2025-01-01",state,loader)
+        self.assertNotEqual(calls[0],calls[1])
+        pd.testing.assert_frame_equal(hist[universe[0]],full)
+        self.assertNotIn(universe[-1],hist)
+
+    def test_flat_multi_symbol_response_cannot_duplicate_one_stock(self):
+        from unittest.mock import patch
+        from market_data import download_history
+        d=pd.bdate_range("2025-01-01",periods=100)
+        raw=pd.DataFrame({"Open":10.,"High":11.,"Low":9.,"Close":10.,"Volume":100.},index=d)
+        with patch("yfinance.download",return_value=raw),patch("market_data.time.sleep"):
+            self.assertEqual(download_history(["AAA","BBB"],"2025-01-01"),{})
+            self.assertEqual(list(download_history(["AAA"],"2025-01-01")),["AAA"])
+
     def test_sparse_current_universe_does_not_consume_month(self):
         from unittest.mock import patch
         from main import monthly_review

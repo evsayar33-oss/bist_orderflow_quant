@@ -143,18 +143,18 @@ def fetch_snapshot(state: Dict, limit: int = C.SCAN_LIMIT) -> Tuple[pd.DataFrame
 
 # ------------------------------------------------------------------ yfinance history
 def download_history(tickers: List[str], start: str, end: Optional[str] = None,
-                     min_rows: int = 60) -> Dict[str, pd.DataFrame]:
+                     min_rows: int = 60, *, batch_size: int = 40, threaded: bool = True) -> Dict[str, pd.DataFrame]:
     """Adjusted daily OHLCV per ticker (BIST codes without .IS)."""
     import yfinance as yf
     out: Dict[str, pd.DataFrame] = {}
     syms = [t + ".IS" for t in tickers]
-    for i in range(0, len(syms), 40):
-        chunk = syms[i:i + 40]
+    for i in range(0, len(syms), batch_size):
+        chunk = syms[i:i + batch_size]
         raw = None
         for attempt in range(3):
             try:
                 raw = yf.download(chunk, start=start, end=end, interval="1d", auto_adjust=True,
-                                  group_by="ticker", progress=False, threads=True)
+                                  group_by="ticker", progress=False, threads=threaded)
                 break
             except Exception as exc:
                 print(f"⚠️ yfinance hata (deneme {attempt + 1}): {str(exc)[:120]}")
@@ -163,10 +163,16 @@ def download_history(tickers: List[str], start: str, end: Optional[str] = None,
             continue
         for s in chunk:
             try:
+                if not isinstance(raw.columns, pd.MultiIndex) and len(chunk) != 1:
+                    # A flat multi-symbol response has no provable identity.
+                    continue
                 g = raw[s] if isinstance(raw.columns, pd.MultiIndex) else raw
                 g = g.rename(columns=str.lower)[["open", "high", "low", "close", "volume"]].dropna(subset=["close"])
                 g = g[g["close"] > 0]
                 g.index = pd.to_datetime(g.index).tz_localize(None).normalize()
+                if g.index.has_duplicates:
+                    continue
+                g=g.sort_index()
                 if len(g) >= min_rows:
                     out[s[:-3]] = g
             except Exception:
