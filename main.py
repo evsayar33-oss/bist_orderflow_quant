@@ -177,14 +177,22 @@ def common_factor_date(hist, universe, today):
     cols = [t for t in universe if t in wide]
     if not cols:
         return None
-    counts = wide.loc[wide.index <= pd.Timestamp(today), cols].notna().sum(axis=1)
-    eligible = counts[counts >= C.MIN_CROSS_SECTION]
-    if eligible.empty:
-        return None
-    date = pd.Timestamp(eligible.index[-1]).normalize()
-    if cal.sessions_after_count(date, today) > C.MAX_FACTOR_SOURCE_LAG_SESSIONS:
-        return None
-    return date
+    # Match the actual factor engine's history/last-close requirements.
+    # A recent date with many short/partial series is not a usable cohort.
+    # Within the existing one-session lag allowance prefer the broadest
+    # factor-ready cohort; ties favor the newest completed date.
+    candidates = []
+    for pos in range(len(wide)-1, C.MIN_HISTORY_SESSIONS-1, -1):
+        date = pd.Timestamp(wide.index[pos]).normalize()
+        if date > pd.Timestamp(today).normalize():
+            continue
+        if cal.sessions_after_count(date,today) > C.MAX_FACTOR_SOURCE_LAG_SESSIONS:
+            break
+        w = wide[cols].iloc[pos-252:pos+1].to_numpy(float)
+        ready = int((np.isfinite(w[-1]) & (np.isfinite(w).sum(axis=0)>=240)).sum())
+        if ready >= C.MIN_CROSS_SECTION:
+            candidates.append((ready,date))
+    return max(candidates)[1] if candidates else None
 
 
 def factor_source_coverage(hist, universe, today, factor_date=None):
