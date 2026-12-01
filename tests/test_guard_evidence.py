@@ -20,6 +20,28 @@ from safety_orders import enforce_pending_gate
 
 
 class MonthlySourceCoverageTests(unittest.TestCase):
+    def test_partial_latest_row_uses_prior_common_session(self):
+        from main import common_factor_date, factor_source_coverage
+        import config as C
+        days = pd.bdate_range("2025-10-30", periods=282)
+        today = days[-1]
+        universe = [f"X{i:03d}" for i in range(C.MIN_CROSS_SECTION + 5)]
+        full = pd.DataFrame({"open": 10., "close": 10., "volume": 100.}, index=days)
+        hist = {t: full.iloc[:-1].copy() for t in universe}
+        hist[universe[0]] = full.copy()  # provider's isolated early/partial row
+        factor_date = common_factor_date(hist, universe, today)
+        self.assertEqual(factor_date, days[-2])
+        audit = factor_source_coverage(hist, universe, today, factor_date)
+        self.assertEqual(sum(v == "FACTOR_WINDOW_READY" for v in audit.values()), len(universe))
+
+    def test_common_factor_date_rejects_stale_cross_section(self):
+        from main import common_factor_date
+        import config as C
+        days = pd.bdate_range("2025-10-27", periods=283)
+        universe = [f"X{i:03d}" for i in range(C.MIN_CROSS_SECTION)]
+        bars = pd.DataFrame({"open": 10., "close": 10., "volume": 100.}, index=days[:-2])
+        self.assertIsNone(common_factor_date({t: bars for t in universe}, universe, days[-1]))
+
     def test_bounded_history_retry_without_synthetic_or_spliced_prices(self):
         from main import recover_monthly_history
         import config as C
