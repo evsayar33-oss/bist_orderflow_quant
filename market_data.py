@@ -143,8 +143,12 @@ def fetch_snapshot(state: Dict, limit: int = C.SCAN_LIMIT) -> Tuple[pd.DataFrame
 
 # ------------------------------------------------------------------ yfinance history
 def download_history(tickers: List[str], start: str, end: Optional[str] = None,
-                     min_rows: int = 60, *, batch_size: int = 40, threaded: bool = True) -> Dict[str, pd.DataFrame]:
-    """Adjusted daily OHLCV per ticker (BIST codes without .IS)."""
+                     min_rows: int = 60, *, batch_size: int = 20, threaded: bool | int = 4) -> Dict[str, pd.DataFrame]:
+    """Adjusted daily OHLCV per ticker (BIST codes without .IS).
+
+    Bounded request concurrency reduces bursts that the free provider can
+    reject with HTTP 429; the same full native series and checks are used.
+    """
     import yfinance as yf
     out: Dict[str, pd.DataFrame] = {}
     syms = [t + ".IS" for t in tickers]

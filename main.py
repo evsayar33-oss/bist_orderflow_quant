@@ -50,7 +50,7 @@ import health as HL  # noqa: E402
 from state_manager import read_json  # noqa: E402
 from portfolio import apply_day, new_portfolio, weights as pf_weights  # noqa: E402
 from safety_orders import enforce_pending_gate  # noqa: E402
-from run_policy import may_write_orders, may_send_routine_status  # noqa: E402
+from run_policy import may_write_orders, may_send_routine_status, incomplete_monthly_review  # noqa: E402
 from state_manager import (append_rows, load_monthly_snapshots, load_nav, load_research_prior,  # noqa: E402
                            load_state, load_trade_log, save_monthly_snapshots, save_state)
 
@@ -426,8 +426,15 @@ def run(force: bool = False, today=None, fetch=MD.fetch_snapshot, hist_fn=MD.dow
         return {"status": "DATA_BLOCKED"}
     fp = _fingerprint(snap)
     if not refresh and not force and str(state.get("last_eod_date") or "") >= str(today.date()):
-        print(f"ℹ️ {today.date()} kapanışı zaten işlenmiş (yedek zamanlayıcı); atlandı.")
-        return {"status": "ALREADY_DONE"}
+        if str(state.get("last_eod_date") or "") == str(today.date()) and incomplete_monthly_review(state,today,C.MIN_CROSS_SECTION):
+            # EOD prices are already processed. Retry only the incomplete
+            # monthly review from this closed session. Do not repeat fills,
+            # NAV, bot order files or routine messages.
+            refresh=True
+            print(f"ℹ️ {today.date()} kapanışı işlendi; eksik aylık tarama yeniden deneniyor.")
+        else:
+            print(f"ℹ️ {today.date()} kapanışı zaten işlenmiş (yedek zamanlayıcı); atlandı.")
+            return {"status": "ALREADY_DONE"}
     if refresh:
         fp = state.get("last_run", {}).get("fingerprint")      # a refresh never consumes the day
     elif not force and state.get("last_run", {}).get("fingerprint") == fp:
