@@ -31,6 +31,7 @@ import pandas as pd  # noqa: E402
 
 import calendar_tr as cal  # noqa: E402
 import config as C  # noqa: E402
+import short_history_research  # noqa: E402
 import inflation as INF  # noqa: E402
 import market_data as MD  # noqa: E402
 import regime_model as RM  # noqa: E402
@@ -282,6 +283,28 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
                         "after":{str(k):int(v) for k,v in counts.items()},
                         "factor_date":None if factor_date is None else str(factor_date.date()),
                         "source_lag_sessions":None if factor_date is None else cal.sessions_after_count(factor_date,today)}
+    # All listed names remain on the research registry. The original scan
+    # cap applies to portfolio ranking only. Rotate a small extra batch for
+    # research, never insert its prices into the production cross-section.
+    all_names=sorted(set(snap["ticker"]))
+    extra=[t for t in all_names if t not in universe]
+    research_hist=dict(hist)
+    if extra:
+        saved=state.get("short_history_research",{}).get("assets",{})
+        extra=sorted(extra,key=lambda t:(saved.get(t,{}).get("last_attempt") or "",t))[:20]
+        try:
+            research_hist.update(hist_fn(extra,str(start.date())))
+        except Exception as exc:
+            print("Research-only history retry:",type(exc).__name__)
+    try:
+        # Keep the actual observation date; never backdate a prior session
+        # replay into a live prediction. Intraday scans are not close forecasts.
+        if not intraday:
+            source_coverage["short_history_research"]=short_history_research.advance(state,all_names,research_hist,today,cal.add_sessions,cal.sessions_between)
+            for ticker in extra:
+                state["short_history_research"]["assets"][ticker]["last_attempt"]=str(today.date())
+    except Exception as exc:
+        source_coverage["short_history_research"]={"status":"WAITING_SOURCE_OR_CALENDAR","reason":type(exc).__name__}
     if len(hist) < C.MIN_CROSS_SECTION:
         return {"status": "HISTORY_UNAVAILABLE", "n_hist": len(hist),"factor_source_coverage":source_coverage}, []
     wide = wide_from_history(hist)
