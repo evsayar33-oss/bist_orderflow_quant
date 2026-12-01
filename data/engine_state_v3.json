@@ -306,23 +306,6 @@
         "div_yield": 0.0,
         "real_growth": -0.06841
       },
-      "RISK_ON": {
-        "mom_12_1": -0.07167,
-        "high_52w": 0.03729,
-        "trend_consistency": 0.04077,
-        "low_vol": 0.07717,
-        "low_beta": -0.01416,
-        "dd_resilience": 0.09143,
-        "liquidity": -0.27446,
-        "roe": 0.02009,
-        "earnings_yield": 0.04475,
-        "book_yield": 0.14625,
-        "sales_yield": 0.12333,
-        "op_margin": -0.01613,
-        "low_leverage": 0.00311,
-        "div_yield": 0.0,
-        "real_growth": -0.0394
-      },
       "RISK_OFF": {
         "mom_12_1": -0.06458,
         "high_52w": 0.00434,
@@ -339,6 +322,23 @@
         "low_leverage": 0.05376,
         "div_yield": 0.0,
         "real_growth": -0.04682
+      },
+      "RISK_ON": {
+        "mom_12_1": -0.07167,
+        "high_52w": 0.03729,
+        "trend_consistency": 0.04077,
+        "low_vol": 0.07717,
+        "low_beta": -0.01416,
+        "dd_resilience": 0.09143,
+        "liquidity": -0.27446,
+        "roe": 0.02009,
+        "earnings_yield": 0.04475,
+        "book_yield": 0.14625,
+        "sales_yield": 0.12333,
+        "op_margin": -0.01613,
+        "low_leverage": 0.00311,
+        "div_yield": 0.0,
+        "real_growth": -0.0394
       }
     },
     "prior_source": "research:2026-11-02",
@@ -438,14 +438,14 @@
       }
     },
     "market": {
-      "all": {
-        "mean": 41.803,
-        "se": 27.591,
-        "basis": "real"
-      },
       "NEUTRAL": {
         "mean": 60.043,
         "se": 32.987,
+        "basis": "real"
+      },
+      "RISK_OFF": {
+        "mean": 29.973,
+        "se": 17.602,
         "basis": "real"
       },
       "RISK_ON": {
@@ -453,9 +453,9 @@
         "se": 21.946,
         "basis": "real"
       },
-      "RISK_OFF": {
-        "mean": 29.973,
-        "se": 17.602,
+      "all": {
+        "mean": 41.803,
+        "se": 27.591,
         "basis": "real"
       }
     },
@@ -464,12 +464,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9019,
-      "NEUTRAL": 0.029,
-      "RISK_ON": 0.0691
+      "RISK_OFF": 0.9972,
+      "NEUTRAL": 0.0018,
+      "RISK_ON": 0.001
     },
-    "p_risk_off": 0.9019,
-    "degraded": true,
+    "p_risk_off": 0.9972,
+    "degraded": false,
     "params": {
       "K": 3,
       "means": [
@@ -558,8 +558,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.288,
-    "exp_mkt_12m_pct": 22.46,
+    "exp_mkt_5d_pct": 0.262,
+    "exp_mkt_12m_pct": 22.39,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -572,9 +572,9 @@
       "RISK_OFF",
       "RISK_OFF"
     ],
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-01",
     "persistence": 0.9252,
-    "source": "hmm_propagated",
+    "source": "hmm_yfinance",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -1338,7 +1338,9 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0
+      "hit_beat_all_pct": 0.0,
+      "hit_beat_xu100_pct": 0.0,
+      "avg_xu_excess_pct": -3.67
     },
     "open_positions": {
       "MNDRS": {
@@ -1395,17 +1397,17 @@
   },
   "last_rebalance": {
     "date": "2026-11-30",
-    "mode": "EOD",
+    "mode": "REFRESH",
     "engine_version": "3.15.0",
     "hurdle_mode": "max",
     "status": "INSUFFICIENT_CURRENT_CROSS_SECTION",
-    "model_version": "prior-research-2026-11-02",
+    "model_version": "prior-research-2026-11-02+RISK_OFF",
     "coverage": {
       "mom_12_1": 1.0,
       "high_52w": 1.0,
       "trend_consistency": 1.0,
       "low_vol": 1.0,
-      "low_beta": 0.0,
+      "low_beta": 1.0,
       "dd_resilience": 1.0,
       "liquidity": 1.0,
       "roe": 1.0,
@@ -1424,7 +1426,7 @@
       "basis": "real"
     },
     "expected_inflation_12m": 26.75,
-    "n_scored": 2,
+    "n_scored": 1,
     "hurdles": {
       "cpi": 26.75,
       "usd": 24.09,
@@ -1438,17 +1440,17 @@
     },
     "gate": "multi_hurdle",
     "factor_source_coverage": {
-      "requested": 586,
+      "requested": 239,
       "attempted_recovery": 48,
       "before": {
-        "LATEST_SESSION_MISSING": 581,
-        "SOURCE_MISSING": 3,
-        "FACTOR_WINDOW_READY": 2
+        "LATEST_SESSION_MISSING": 236,
+        "SOURCE_MISSING": 2,
+        "FACTOR_WINDOW_READY": 1
       },
       "after": {
-        "LATEST_SESSION_MISSING": 581,
-        "SOURCE_MISSING": 3,
-        "FACTOR_WINDOW_READY": 2
+        "LATEST_SESSION_MISSING": 236,
+        "SOURCE_MISSING": 2,
+        "FACTOR_WINDOW_READY": 1
       },
       "recovered_factor_windows": 0,
       "source": "YAHOO_ADJUSTED_WHOLE_SERIES_ONLY",
@@ -1456,19 +1458,19 @@
     }
   },
   "last_run": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "status": "OK",
     "fingerprint": "6091.8600|4977047065",
-    "mode": "EOD",
+    "mode": "REFRESH",
     "monthly_review": true,
-    "utc": "2026-12-01T06:03:21.817898Z"
+    "utc": "2026-12-01T07:26:12.876323Z"
   },
   "data_quality": {
     "ok": true,
-    "score": 92.2,
-    "rows": 586,
+    "score": 92.0,
+    "rows": 230,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.13,
+    "recommended_missing_rate": 0.133,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1486,7 +1488,7 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 586
+      "rows": 230
     }
   },
   "cash_rate": {
@@ -1539,15 +1541,15 @@
   },
   "last_eod_date": "2026-11-30",
   "health": {
-    "date": "2026-11-30",
-    "overall": "KRİTİK",
+    "date": "2026-12-01",
+    "overall": "UYARI",
     "checks": [
       {
         "key": "scan",
         "name": "Veri: hisse taraması",
-        "status": "OK",
-        "msg": "TradingView 586 hisse döndürdü",
-        "value": 586
+        "status": "UYARI",
+        "msg": "TradingView 230 hisse döndürdü",
+        "value": 230
       },
       {
         "key": "cpi",
@@ -1567,14 +1569,14 @@
         "key": "run",
         "name": "Günlük çalışma",
         "status": "OK",
-        "msg": "son kapanış işlemi 2026-11-30 (0 iş günü önce)",
-        "value": 0
+        "msg": "son kapanış işlemi 2026-11-30 (1 iş günü önce)",
+        "value": 1
       },
       {
         "key": "review",
         "name": "Aylık tarama",
-        "status": "KRİTİK",
-        "msg": "bu ayın taraması henüz yapılmadı (ayın 20. iş günü)",
+        "status": "OK",
+        "msg": "bu ayın taraması henüz yapılmadı (ayın 0. iş günü)",
         "value": false
       },
       {
@@ -1640,8 +1642,8 @@
         "key": "model_age",
         "name": "Model güncelliği",
         "status": "OK",
-        "msg": "model 28 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
-        "value": 28
+        "msg": "model 29 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
+        "value": 29
       },
       {
         "key": "live",
@@ -1696,10 +1698,9 @@
         "test": 12.3
       }
     },
-    "red": [
-      "Aylık tarama"
-    ],
+    "red": [],
     "yellow": [
+      "Veri: hisse taraması",
       "Yeni alım güvenlik kapısı"
     ]
   },
@@ -1794,5 +1795,5 @@
     "median_adv_tl": 31636663.0,
     "date": "2026-10-31"
   },
-  "history_recovery_cursor": 48
+  "history_recovery_cursor": 96
 }
