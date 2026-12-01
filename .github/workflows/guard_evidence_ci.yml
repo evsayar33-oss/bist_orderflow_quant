@@ -3,7 +3,7 @@ name: BIST Risk Guard and Evidence CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "fix/**"]
   workflow_dispatch:
 
 permissions:

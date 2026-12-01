@@ -34,6 +34,19 @@ class MonthlySourceCoverageTests(unittest.TestCase):
         audit = factor_source_coverage(hist, universe, today, factor_date)
         self.assertEqual(sum(v == "FACTOR_WINDOW_READY" for v in audit.values()), len(universe))
 
+    def test_common_date_prefers_broad_factor_ready_cohort_over_short_series(self):
+        from main import common_factor_date, factor_source_coverage
+        import config as C
+        days=pd.bdate_range("2025-10-30",periods=282)
+        full=pd.DataFrame({"open":10.,"close":10.,"volume":100.},index=days)
+        seasoned=[f"L{i:03d}" for i in range(C.MIN_CROSS_SECTION+10)]
+        recent=[f"S{i:03d}" for i in range(C.MIN_CROSS_SECTION+20)]
+        hist={t:full.iloc[:-1].copy() for t in seasoned}
+        hist.update({t:full.iloc[-10:].copy() for t in recent})
+        self.assertEqual(common_factor_date(hist,seasoned+recent,days[-1]),days[-2])
+        coverage=factor_source_coverage(hist,seasoned+recent,days[-1])
+        self.assertEqual(sum(v=="FACTOR_WINDOW_READY" for v in coverage.values()),len(seasoned))
+
     def test_common_factor_date_rejects_stale_cross_section(self):
         from main import common_factor_date
         import config as C
