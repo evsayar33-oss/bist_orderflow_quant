@@ -7,14 +7,14 @@
     "secondary": "XU100"
   },
   "portfolio": {
-    "cash": 0.00013038257426066318,
+    "cash": 0.00013052309565385648,
     "positions": {
       "MNDRS": {
-        "value": 0.09174782334572382,
+        "value": 0.09005661922875195,
         "cost_basis": 0.09780345162266027,
         "entry_date": "2026-09-30",
         "entry_px": 9.2,
-        "level": 0.9404347826086966,
+        "level": 0.9230995792426376,
         "peak": 1.0541970546984578,
         "missing": 0,
         "entry_pct": 99.61,
@@ -24,14 +24,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6872,
         "stop_level": null,
-        "last_close": 8.68
+        "last_close": 8.52
       },
       "ISFIN": {
-        "value": 0.08036691300796937,
+        "value": 0.07904659943712417,
         "cost_basis": 0.10162587582813618,
         "entry_date": "2026-09-30",
         "entry_px": 17.7,
-        "level": 0.7927935005335485,
+        "level": 0.7797690358819258,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 98.62,
@@ -41,14 +41,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6661,
         "stop_level": null,
-        "last_close": 14.0
+        "last_close": 13.77
       },
       "GOLTS": {
-        "value": 0.08458743006304367,
+        "value": 0.08528875375771655,
         "cost_basis": 0.10096265121249166,
         "entry_date": "2026-09-30",
         "entry_px": 256.25,
-        "level": 0.8399088932020673,
+        "level": 0.8468726702990905,
         "peak": 1.0087804878048783,
         "missing": 0,
         "entry_pct": 96.84,
@@ -58,14 +58,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.679,
         "stop_level": null,
-        "last_close": 217.1
+        "last_close": 218.9
       },
       "BESLR": {
-        "value": 0.08393280533664976,
+        "value": 0.08240184214917869,
         "cost_basis": 0.09985460317028662,
         "entry_date": "2026-09-30",
         "entry_px": 10.99,
-        "level": 0.8426568287620002,
+        "level": 0.8272864788811484,
         "peak": 1.0243886126473667,
         "missing": 0,
         "entry_pct": 96.25,
@@ -75,14 +75,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6703,
         "stop_level": null,
-        "last_close": 9.32
+        "last_close": 9.15
       },
       "ALBRK": {
-        "value": 0.08905117665959278,
+        "value": 0.08700923885083778,
         "cost_basis": 0.09957996463665791,
         "entry_date": "2026-10-02",
         "entry_px": 8.4,
-        "level": 0.8965092816787736,
+        "level": 0.8759523809523814,
         "peak": 1.0164245359160615,
         "missing": 0,
         "entry_pct": 75.93,
@@ -92,14 +92,14 @@
         "entry_p_beat_all": 0.416,
         "entry_conf": 0.5821,
         "stop_level": null,
-        "last_close": 7.85
+        "last_close": 7.67
       },
       "PCILT": {
-        "value": 0.08260463439113863,
+        "value": 0.07849337770245257,
         "cost_basis": 0.09955506964549875,
         "entry_date": "2026-10-02",
         "entry_px": 32.3,
-        "level": 0.8318176446954838,
+        "level": 0.7904178384893534,
         "peak": 1.0012383900928794,
         "missing": 0,
         "entry_pct": 86.67,
@@ -109,14 +109,14 @@
         "entry_p_beat_all": 0.437,
         "entry_conf": 0.614,
         "stop_level": null,
-        "last_close": 26.12
+        "last_close": 24.82
       },
       "MTRKS": {
-        "value": 0.05797410725698702,
+        "value": 0.05849811315659824,
         "cost_basis": 0.09953018087808736,
         "entry_date": "2026-10-02",
         "entry_px": 21.26,
-        "level": 0.5839375077857532,
+        "level": 0.5892154967632743,
         "peak": 1.0891849980884634,
         "missing": 0,
         "entry_pct": 76.3,
@@ -126,15 +126,15 @@
         "entry_p_beat_all": 0.416,
         "entry_conf": 0.5645,
         "stop_level": null,
-        "last_close": 12.17,
+        "last_close": 12.28,
         "dd_flag": true
       },
       "EPLAS": {
-        "value": 0.08754935402548786,
+        "value": 0.09028527133878435,
         "cost_basis": 0.09950529833286784,
         "entry_date": "2026-10-02",
         "entry_px": 5.2,
-        "level": 0.8820512820512818,
+        "level": 0.9096153846153844,
         "peak": 1.0382478632478633,
         "missing": 0,
         "entry_pct": 97.04,
@@ -144,14 +144,14 @@
         "entry_p_beat_all": 0.459,
         "entry_conf": 0.6303,
         "stop_level": null,
-        "last_close": 4.8
+        "last_close": 4.95
       },
       "KFEIN": {
-        "value": 0.07258266845648638,
+        "value": 0.07008520029454277,
         "cost_basis": 0.09948042200828462,
         "entry_date": "2026-10-02",
         "entry_px": 6.45,
-        "level": 0.731446232708907,
+        "level": 0.7062781902931167,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 92.22,
@@ -161,14 +161,14 @@
         "entry_p_beat_all": 0.453,
         "entry_conf": 0.5896,
         "stop_level": null,
-        "last_close": 4.65
+        "last_close": 4.49
       },
       "ASGYO": {
-        "value": 0.08631036061031545,
+        "value": 0.08760005565391787,
         "cost_basis": 0.09945555190278255,
         "entry_date": "2026-10-02",
         "entry_px": 10.01,
-        "level": 0.8700034904854173,
+        "level": 0.883003542642096,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 89.81,
@@ -178,14 +178,14 @@
         "entry_p_beat_all": 0.437,
         "entry_conf": 0.625,
         "stop_level": null,
-        "last_close": 8.7
+        "last_close": 8.83
       }
     },
     "pending": [],
-    "last_rebalance_month": "2026-11",
+    "last_rebalance_month": null,
     "start_date": "2026-09-28",
-    "nav": 0.8168376557276554,
-    "last_date": "2026-11-27",
+    "nav": 0.8088955946655589,
+    "last_date": "2026-11-30",
     "cohorts": [
       {
         "month": "2026-09",
@@ -289,22 +289,22 @@
       "real_growth": -0.05279
     },
     "regime_weights": {
-      "RISK_OFF": {
-        "mom_12_1": -0.06458,
-        "high_52w": 0.00434,
-        "trend_consistency": 0.00395,
-        "low_vol": 0.10698,
-        "low_beta": -0.03986,
-        "dd_resilience": 0.10302,
-        "liquidity": -0.24873,
-        "roe": 0.0028,
-        "earnings_yield": 0.03344,
-        "book_yield": 0.1257,
-        "sales_yield": 0.11472,
-        "op_margin": -0.05128,
-        "low_leverage": 0.05376,
+      "NEUTRAL": {
+        "mom_12_1": -0.08082,
+        "high_52w": 0.03447,
+        "trend_consistency": 0.01389,
+        "low_vol": 0.09818,
+        "low_beta": -0.04225,
+        "dd_resilience": 0.11481,
+        "liquidity": -0.18415,
+        "roe": 0.01584,
+        "earnings_yield": 0.07527,
+        "book_yield": 0.1207,
+        "sales_yield": 0.10398,
+        "op_margin": 0.02018,
+        "low_leverage": -0.02704,
         "div_yield": 0.0,
-        "real_growth": -0.04682
+        "real_growth": -0.06841
       },
       "RISK_ON": {
         "mom_12_1": -0.07167,
@@ -323,22 +323,22 @@
         "div_yield": 0.0,
         "real_growth": -0.0394
       },
-      "NEUTRAL": {
-        "mom_12_1": -0.08082,
-        "high_52w": 0.03447,
-        "trend_consistency": 0.01389,
-        "low_vol": 0.09818,
-        "low_beta": -0.04225,
-        "dd_resilience": 0.11481,
-        "liquidity": -0.18415,
-        "roe": 0.01584,
-        "earnings_yield": 0.07527,
-        "book_yield": 0.1207,
-        "sales_yield": 0.10398,
-        "op_margin": 0.02018,
-        "low_leverage": -0.02704,
+      "RISK_OFF": {
+        "mom_12_1": -0.06458,
+        "high_52w": 0.00434,
+        "trend_consistency": 0.00395,
+        "low_vol": 0.10698,
+        "low_beta": -0.03986,
+        "dd_resilience": 0.10302,
+        "liquidity": -0.24873,
+        "roe": 0.0028,
+        "earnings_yield": 0.03344,
+        "book_yield": 0.1257,
+        "sales_yield": 0.11472,
+        "op_margin": -0.05128,
+        "low_leverage": 0.05376,
         "div_yield": 0.0,
-        "real_growth": -0.06841
+        "real_growth": -0.04682
       }
     },
     "prior_source": "research:2026-11-02",
@@ -347,7 +347,7 @@
     "promotions": 0,
     "rollbacks": 0,
     "promotion_date": "2026-11-02",
-    "last_fit": "2026-11-02",
+    "last_fit": "2026-12-01",
     "ic_live_12m": {
       "n_dates": 0
     },
@@ -438,14 +438,9 @@
       }
     },
     "market": {
-      "RISK_OFF": {
-        "mean": 29.973,
-        "se": 17.602,
-        "basis": "real"
-      },
-      "RISK_ON": {
-        "mean": 34.153,
-        "se": 21.946,
+      "all": {
+        "mean": 41.803,
+        "se": 27.591,
         "basis": "real"
       },
       "NEUTRAL": {
@@ -453,9 +448,14 @@
         "se": 32.987,
         "basis": "real"
       },
-      "all": {
-        "mean": 41.803,
-        "se": 27.591,
+      "RISK_ON": {
+        "mean": 34.153,
+        "se": 21.946,
+        "basis": "real"
+      },
+      "RISK_OFF": {
+        "mean": 29.973,
+        "se": 17.602,
         "basis": "real"
       }
     },
@@ -464,12 +464,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9735,
-      "NEUTRAL": 0.0006,
-      "RISK_ON": 0.0259
+      "RISK_OFF": 0.9019,
+      "NEUTRAL": 0.029,
+      "RISK_ON": 0.0691
     },
-    "p_risk_off": 0.9735,
-    "degraded": false,
+    "p_risk_off": 0.9019,
+    "degraded": true,
     "params": {
       "K": 3,
       "means": [
@@ -558,8 +558,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.271,
-    "exp_mkt_12m_pct": 22.42,
+    "exp_mkt_5d_pct": 0.288,
+    "exp_mkt_12m_pct": 22.46,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -574,7 +574,7 @@
     ],
     "as_of": "2026-11-26",
     "persistence": 0.9252,
-    "source": "hmm_yfinance",
+    "source": "hmm_propagated",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -594,41 +594,41 @@
   "autonomy_guard": {
     "version": "2.0.0",
     "mode": "WATCH",
-    "watch_streak": 10,
+    "watch_streak": 11,
     "severe_streak": 0,
     "healthy_streak": 0,
     "feature_baseline": {
       "change_pct": {
-        "median": -2.076878785295067,
-        "q25": -3.86558675914788,
-        "q75": -0.1733679551748682,
-        "mad": 1.8338384117375777,
-        "n": 584
+        "median": -2.04170576217348,
+        "q25": -3.8133798283695515,
+        "q75": -0.1563694329134937,
+        "mad": 1.8168183723775257,
+        "n": 586
       },
       "log_value_traded": {
-        "median": 17.136001980894537,
-        "q25": 16.1478082878286,
-        "q75": 18.364086426603258,
-        "mad": 1.0855181348077092,
-        "n": 584
+        "median": 17.124588863856637,
+        "q25": 16.132466638678743,
+        "q75": 18.348353223440796,
+        "mad": 1.086463172718889,
+        "n": 586
       }
     },
     "reason": "PERFORMANCE_DRIFT+REGIME_STRESS",
     "last_transition": "2026-11-17T23:06:08.827717+00:00",
-    "last_evaluation": "2026-11-27T23:40:40.486275+00:00",
+    "last_evaluation": "2026-12-01T06:02:21.884005+00:00",
     "self_test": {
       "passed": true,
       "cases": 16,
       "passed_cases": 16,
-      "timestamp": "2026-11-27T23:40:40.484801+00:00"
+      "timestamp": "2026-12-01T06:02:21.882160+00:00"
     },
-    "drift_score": 0.2932,
+    "drift_score": 0.0919,
     "performance_drift": 0.5,
     "performance_detail": {
-      "nav_drawdown_pct": -18.48
+      "nav_drawdown_pct": -19.28
     },
-    "ops_score": 94.07,
-    "regime_stress": 0.8762,
+    "ops_score": 94.15,
+    "regime_stress": 0.8117,
     "exposure_multiplier": 0.6,
     "pct_cutoff_add": 3.0,
     "block_new_entries": false
@@ -644,7 +644,7 @@
       "manual": "unavailable",
       "evds": "ok (last 2026-10)",
       "fred": "error: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
-      "dbnomics": "ok (last 2025-07)",
+      "dbnomics": "error: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read timeout=40)",
       "cache": "ok (last 2026-10)"
     },
     "status": "OK"
@@ -1296,32 +1296,32 @@
   "performance": {
     "nav": {
       "start": "2026-09-28",
-      "end": "2026-11-27",
-      "days": 43,
-      "total_return_pct": -18.32,
-      "cagr_pct": -70.82,
+      "end": "2026-11-30",
+      "days": 44,
+      "total_return_pct": -19.11,
+      "cagr_pct": -70.76,
       "max_drawdown_pct": -20.83,
-      "ann_vol_pct": 31.45,
-      "avg_exposure_pct": 94.9,
+      "ann_vol_pct": 31.12,
+      "avg_exposure_pct": 95.0,
       "xu100_total_pct": -14.69,
-      "xu100_cagr_pct": -61.98,
-      "excess_vs_xu100_cagr_pp": -8.84,
+      "xu100_cagr_pct": -60.19,
+      "excess_vs_xu100_cagr_pp": -10.57,
       "cpi_total_pct": 2.58,
-      "real_total_pct": -20.37,
-      "real_cagr_pct": -75.01,
+      "real_total_pct": -21.14,
+      "real_cagr_pct": -74.77,
       "benchmarks_total_pct": {
         "cpi": 2.58,
-        "usd": 4.19,
-        "gold": -8.75,
-        "deposit": 4.37,
-        "xu100": -14.69,
-        "floor": 4.37,
-        "hurdle": 4.37
+        "usd": 4.25,
+        "gold": -8.79,
+        "deposit": 4.63,
+        "xu100": -13.09,
+        "floor": 4.63,
+        "hurdle": 4.63
       },
-      "usd_total_pct": -21.22,
-      "usd_cagr_pct": -76.58,
+      "usd_total_pct": -22.01,
+      "usd_cagr_pct": -76.34,
       "usd_max_drawdown_pct": -23.44,
-      "xu100_usd_cagr_pct": -69.49
+      "xu100_usd_cagr_pct": -67.79
     },
     "lots": {
       "closed_lots": 1,
@@ -1338,76 +1338,74 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0,
-      "hit_beat_xu100_pct": 0.0,
-      "avg_xu_excess_pct": -3.67
+      "hit_beat_all_pct": 0.0
     },
     "open_positions": {
       "MNDRS": {
-        "w": 0.1123,
-        "ret_pct": -5.96,
+        "w": 0.1113,
+        "ret_pct": -7.69,
         "since": "2026-09-30"
       },
       "ISFIN": {
-        "w": 0.0984,
-        "ret_pct": -20.72,
+        "w": 0.0977,
+        "ret_pct": -22.02,
         "since": "2026-09-30"
       },
       "GOLTS": {
-        "w": 0.1036,
-        "ret_pct": -16.01,
+        "w": 0.1054,
+        "ret_pct": -15.31,
         "since": "2026-09-30"
       },
       "BESLR": {
-        "w": 0.1028,
-        "ret_pct": -15.73,
+        "w": 0.1019,
+        "ret_pct": -17.27,
         "since": "2026-09-30"
       },
       "ALBRK": {
-        "w": 0.109,
-        "ret_pct": -10.35,
+        "w": 0.1076,
+        "ret_pct": -12.4,
         "since": "2026-10-02"
       },
       "PCILT": {
-        "w": 0.1011,
-        "ret_pct": -16.82,
+        "w": 0.097,
+        "ret_pct": -20.96,
         "since": "2026-10-02"
       },
       "MTRKS": {
-        "w": 0.071,
-        "ret_pct": -41.61,
+        "w": 0.0723,
+        "ret_pct": -41.08,
         "since": "2026-10-02"
       },
       "EPLAS": {
-        "w": 0.1072,
-        "ret_pct": -11.79,
+        "w": 0.1116,
+        "ret_pct": -9.04,
         "since": "2026-10-02"
       },
       "KFEIN": {
-        "w": 0.0889,
-        "ret_pct": -26.86,
+        "w": 0.0866,
+        "ret_pct": -29.37,
         "since": "2026-10-02"
       },
       "ASGYO": {
-        "w": 0.1057,
-        "ret_pct": -13.0,
+        "w": 0.1083,
+        "ret_pct": -11.7,
         "since": "2026-10-02"
       }
     }
   },
   "last_rebalance": {
-    "date": "2026-11-02",
+    "date": "2026-11-30",
     "mode": "EOD",
     "engine_version": "3.15.0",
     "hurdle_mode": "max",
-    "status": "OK",
+    "status": "INSUFFICIENT_CURRENT_CROSS_SECTION",
     "model_version": "prior-research-2026-11-02",
     "coverage": {
       "mom_12_1": 1.0,
       "high_52w": 1.0,
       "trend_consistency": 1.0,
       "low_vol": 1.0,
-      "low_beta": 1.0,
+      "low_beta": 0.0,
       "dd_resilience": 1.0,
       "liquidity": 1.0,
       "roe": 1.0,
@@ -1421,107 +1419,56 @@
     },
     "calibrated": true,
     "market_12m": {
-      "mkt_12m_pct": 60.043,
+      "mkt_12m_pct": 29.973,
       "source": "calibrated_regime",
       "basis": "real"
     },
-    "expected_inflation_12m": 28.68,
+    "expected_inflation_12m": 26.75,
     "n_scored": 2,
     "hurdles": {
-      "cpi": 28.68,
-      "usd": 23.84,
-      "gold": 23.84,
-      "deposit": 28.9,
-      "hurdle": 28.9,
-      "floor": 28.9,
+      "cpi": 26.75,
+      "usd": 24.09,
+      "gold": 24.09,
+      "deposit": 31.19,
+      "hurdle": 31.19,
+      "floor": 31.19,
       "binding": "deposit",
       "mode": "max",
       "edge": 3.0
     },
     "gate": "multi_hurdle",
-    "engine": "tranche",
-    "month": "2026-11",
-    "expiring_next": [],
-    "extended": [],
-    "picks": [
-      "ULUFA",
-      "KZGYO"
-    ],
-    "confidence": {
-      "ULUFA": 0.4944,
-      "KZGYO": 0.4758
-    },
-    "confidence_grade": {
-      "ULUFA": "Düşük",
-      "KZGYO": "Düşük"
-    },
-    "suggested_split": {
-      "ULUFA": 0.5,
-      "KZGYO": 0.5
-    },
-    "buys": [
-      "ULUFA",
-      "KZGYO"
-    ],
-    "sells": [],
-    "sell_reasons": {},
-    "holds": [
-      "MNDRS",
-      "ISFIN",
-      "GOLTS",
-      "BESLR",
-      "ALBRK",
-      "PCILT",
-      "MTRKS",
-      "EPLAS",
-      "KFEIN",
-      "ASGYO"
-    ],
-    "target_weights": {
-      "MNDRS": 0.07,
-      "ISFIN": 0.07,
-      "GOLTS": 0.07,
-      "BESLR": 0.07,
-      "ALBRK": 0.07,
-      "PCILT": 0.07,
-      "MTRKS": 0.07,
-      "EPLAS": 0.07,
-      "KFEIN": 0.07,
-      "ASGYO": 0.07,
-      "ULUFA": 0.15,
-      "KZGYO": 0.15
-    },
-    "exit_month": {
-      "MNDRS": "2027-03",
-      "ISFIN": "2027-03",
-      "GOLTS": "2027-03",
-      "BESLR": "2027-03",
-      "ALBRK": "2027-03",
-      "PCILT": "2027-04",
-      "MTRKS": "2027-04",
-      "EPLAS": "2027-04",
-      "KFEIN": "2027-04",
-      "ASGYO": "2027-04",
-      "ULUFA": "2027-05",
-      "KZGYO": "2027-05"
-    },
-    "n_cohorts": 3,
-    "cash_target": 0.0
+    "factor_source_coverage": {
+      "requested": 586,
+      "attempted_recovery": 48,
+      "before": {
+        "LATEST_SESSION_MISSING": 581,
+        "SOURCE_MISSING": 3,
+        "FACTOR_WINDOW_READY": 2
+      },
+      "after": {
+        "LATEST_SESSION_MISSING": 581,
+        "SOURCE_MISSING": 3,
+        "FACTOR_WINDOW_READY": 2
+      },
+      "recovered_factor_windows": 0,
+      "source": "YAHOO_ADJUSTED_WHOLE_SERIES_ONLY",
+      "recovery_error": null
+    }
   },
   "last_run": {
-    "date": "2026-11-28",
+    "date": "2026-11-30",
     "status": "OK",
-    "fingerprint": "5969.7600|8348723350",
-    "mode": "REFRESH",
-    "monthly_review": false,
-    "utc": "2026-11-28T01:29:59.663721Z"
+    "fingerprint": "6091.8600|4977047065",
+    "mode": "EOD",
+    "monthly_review": true,
+    "utc": "2026-12-01T06:03:21.817898Z"
   },
   "data_quality": {
     "ok": true,
-    "score": 92.1,
-    "rows": 584,
+    "score": 92.2,
+    "rows": 586,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1312,
+    "recommended_missing_rate": 0.13,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1539,22 +1486,22 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 584
+      "rows": 586
     }
   },
   "cash_rate": {
     "series": "TP.APIFON4",
     "source": "evds",
     "last_month": "2026-11-01",
-    "net_yield_pct": 30.8
+    "net_yield_pct": 31.19
   },
   "hurdles": {
     "cpi": 26.75,
-    "usd": 24.32,
-    "gold": 24.32,
-    "deposit": 30.8,
-    "hurdle": 30.8,
-    "floor": 30.8,
+    "usd": 24.09,
+    "gold": 24.09,
+    "deposit": 31.19,
+    "hurdle": 31.19,
+    "floor": 31.19,
     "binding": "deposit",
     "mode": "max",
     "edge": 3.0
@@ -1590,17 +1537,17 @@
       }
     ]
   },
-  "last_eod_date": "2026-11-27",
+  "last_eod_date": "2026-11-30",
   "health": {
-    "date": "2026-11-28",
-    "overall": "UYARI",
+    "date": "2026-11-30",
+    "overall": "KRİTİK",
     "checks": [
       {
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 584 hisse döndürdü",
-        "value": 584
+        "msg": "TradingView 586 hisse döndürdü",
+        "value": 586
       },
       {
         "key": "cpi",
@@ -1620,15 +1567,15 @@
         "key": "run",
         "name": "Günlük çalışma",
         "status": "OK",
-        "msg": "son kapanış işlemi 2026-11-27 (1 iş günü önce)",
-        "value": 1
+        "msg": "son kapanış işlemi 2026-11-30 (0 iş günü önce)",
+        "value": 0
       },
       {
         "key": "review",
         "name": "Aylık tarama",
-        "status": "OK",
-        "msg": "bu ayın taraması yapıldı",
-        "value": true
+        "status": "KRİTİK",
+        "msg": "bu ayın taraması henüz yapılmadı (ayın 20. iş günü)",
+        "value": false
       },
       {
         "key": "calendar",
@@ -1693,38 +1640,23 @@
         "key": "model_age",
         "name": "Model güncelliği",
         "status": "OK",
-        "msg": "model 26 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
-        "value": 26
+        "msg": "model 28 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
+        "value": 28
       },
       {
         "key": "live",
         "name": "Canlı sonuç vs test",
-        "status": "UYARI",
-        "msg": "2,0 aylık BIST100'e göre fark, testteki aynı süreli dönemlerin %15'inden iyi (betimsel; 2451 örtüşen pencere) (testin alt ucunda)",
-        "value": 14.6
+        "status": "BEKLEME",
+        "msg": "canlı geçmiş kısa (2.1 ay); 1 aydan sonra ölçülür",
+        "value": null
       }
     ],
     "live_vs_test": {
-      "months": 2.0,
-      "live_ret_pct": -18.32,
-      "live_xu100_pct": -14.69,
-      "n_overlapping_windows": 2451,
-      "n_nonoverlapping_approx": 59,
-      "comparison_basis": "BIST100_EXCESS_SAME_AGE_DESCRIPTIVE",
-      "bias_notice": "Backtest uses today's surviving liquid names; overlapping windows are not independent",
-      "band_ret_pct": {
-        "p10": -8.3,
-        "p50": 6.9,
-        "p90": 37.9
-      },
-      "live_excess_pp": -3.63,
-      "band_excess_pp": {
-        "p10": -5.2,
-        "p50": 3.8,
-        "p90": 18.3
-      },
-      "percentile": 14.6,
-      "status": "OK"
+      "months": 2.1,
+      "live_ret_pct": -19.11,
+      "live_xu100_pct": null,
+      "status": "WAIT",
+      "reason": "MISSING_LIVE_BENCHMARK_ENDPOINT"
     },
     "win_rates": {
       "closed_lots": {
@@ -1764,10 +1696,11 @@
         "test": 12.3
       }
     },
-    "red": [],
+    "red": [
+      "Aylık tarama"
+    ],
     "yellow": [
-      "Yeni alım güvenlik kapısı",
-      "Canlı sonuç vs test"
+      "Yeni alım güvenlik kapısı"
     ]
   },
   "target_hunter": {
@@ -1860,5 +1793,6 @@
     "max_price_tl": 335.0,
     "median_adv_tl": 31636663.0,
     "date": "2026-10-31"
-  }
+  },
+  "history_recovery_cursor": 48
 }
