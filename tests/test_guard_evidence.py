@@ -79,6 +79,14 @@ class MonthlySourceCoverageTests(unittest.TestCase):
         pd.testing.assert_frame_equal(hist[universe[0]],full)
         self.assertNotIn(universe[-1],hist)
 
+    def test_native_download_limits_concurrent_requests(self):
+        from unittest.mock import patch
+        from market_data import download_history
+        with patch("yfinance.download",return_value=pd.DataFrame()) as loader:
+            self.assertEqual(download_history(["AAA","BBB"],"2025-01-01"),{})
+            self.assertEqual(loader.call_args.kwargs["threads"],4)
+            self.assertEqual(loader.call_args.kwargs["auto_adjust"],True)
+
     def test_flat_multi_symbol_response_cannot_duplicate_one_stock(self):
         from unittest.mock import patch
         from market_data import download_history
