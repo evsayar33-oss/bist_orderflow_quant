@@ -163,18 +163,44 @@ def gold_bar_today(bm, today):
                         index=[GOLD_TICKER])
 
 
-def factor_source_coverage(hist, universe, today):
-    """Count exactly the observed cross-section entering the existing factor gate."""
+def common_factor_date(hist, universe, today):
+    """Latest recent date with enough names for a real cross-sectional comparison.
+
+    A batch Yahoo response can contain one early/partial row while the rest of
+    the BIST universe is still on the previous completed session.  Using the
+    union index's final row would then reduce a healthy universe to one stock.
+    """
+    if not hist:
+        return None
+    wide = wide_from_history(hist)["close"]
+    cols = [t for t in universe if t in wide]
+    if not cols:
+        return None
+    counts = wide.loc[wide.index <= pd.Timestamp(today), cols].notna().sum(axis=1)
+    eligible = counts[counts >= C.MIN_CROSS_SECTION]
+    if eligible.empty:
+        return None
+    date = pd.Timestamp(eligible.index[-1]).normalize()
+    if cal.sessions_after_count(date, today) > C.MAX_FACTOR_SOURCE_LAG_SESSIONS:
+        return None
+    return date
+
+
+def factor_source_coverage(hist, universe, today, factor_date=None):
+    """Count the observed cross-section at the common, recent factor date."""
     reasons={}
     if not hist:
         return {t:"SOURCE_MISSING" for t in universe}
     wide=wide_from_history(hist)["close"]
-    pos=wide.index.searchsorted(pd.Timestamp(today),side="right")-1
+    factor_date = pd.Timestamp(factor_date).normalize() if factor_date is not None else common_factor_date(hist, universe, today)
+    if factor_date is None:
+        return {t: ("SOURCE_MISSING" if t not in wide else "NO_RECENT_COMMON_SESSION") for t in universe}
+    pos=wide.index.searchsorted(factor_date,side="right")-1
     for t in universe:
         if t not in wide:
             reasons[t]="SOURCE_MISSING"
-        elif pos < 0 or wide.index[pos].normalize()!=pd.Timestamp(today).normalize() or not np.isfinite(wide[t].iloc[pos]):
-            reasons[t]="LATEST_SESSION_MISSING"
+        elif pos < 0 or wide.index[pos].normalize()!=factor_date or not np.isfinite(wide[t].iloc[pos]):
+            reasons[t]="COMMON_SESSION_MISSING"
         elif pos<C.MIN_HISTORY_SESSIONS or int(np.isfinite(wide[t].iloc[pos-252:pos+1]).sum())<240:
             reasons[t]="INSUFFICIENT_HISTORY"
         else:
@@ -184,7 +210,11 @@ def factor_source_coverage(hist, universe, today):
 
 def recover_monthly_history(hist, universe, today, start, state, loader):
     """Bounded same-provider retry of only absent/incomplete whole series."""
-    before=factor_source_coverage(hist,universe,today)
+    # When the universe is below the gate (notably in focused unit probes),
+    # retain exact-date per-symbol diagnostics so recovery can still be
+    # measured. Production scoring below still requires a common cohort.
+    before_date=common_factor_date(hist,universe,today) or pd.Timestamp(today).normalize()
+    before=factor_source_coverage(hist,universe,today,before_date)
     pending=[t for t in universe if before[t]!="FACTOR_WINDOW_READY"]
     # Persistent rotation prevents recently listed or unavailable names from
     # consuming the same retry allowance on every closed-session review.
@@ -209,11 +239,15 @@ def recover_monthly_history(hist, universe, today, start, state, loader):
                 hist[t]=g
     else:
         selected=[]
-    after=factor_source_coverage(hist,universe,today)
+    after_common_date=common_factor_date(hist,universe,today)
+    after_date=after_common_date or pd.Timestamp(today).normalize()
+    after=factor_source_coverage(hist,universe,today,after_date)
     return {"requested":len(universe),"attempted_recovery":len(selected),
             "before":{str(k):int(v) for k,v in pd.Series(list(before.values())).value_counts().items()},
             "after":{str(k):int(v) for k,v in pd.Series(list(after.values())).value_counts().items()},
             "recovered_factor_windows":sum(before[t]!="FACTOR_WINDOW_READY" and after[t]=="FACTOR_WINDOW_READY" for t in universe),
+            "factor_date":None if after_common_date is None else str(after_common_date.date()),
+            "source_lag_sessions":None if after_common_date is None else cal.sessions_after_count(after_common_date,today),
             "source":"YAHOO_ADJUSTED_WHOLE_SERIES_ONLY","recovery_error":recovery_error}
 
 
@@ -242,9 +276,12 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
     if hist_fn is MD.download_history:
         source_coverage=recover_monthly_history(hist,universe,today,str(start.date()),state,hist_fn)
     else:
-        counts=pd.Series(list(factor_source_coverage(hist,universe,today).values())).value_counts()
+        factor_date=common_factor_date(hist,universe,today)
+        counts=pd.Series(list(factor_source_coverage(hist,universe,today,factor_date).values())).value_counts()
         source_coverage={"requested":len(universe),"attempted_recovery":0,
-                        "after":{str(k):int(v) for k,v in counts.items()}}
+                        "after":{str(k):int(v) for k,v in counts.items()},
+                        "factor_date":None if factor_date is None else str(factor_date.date()),
+                        "source_lag_sessions":None if factor_date is None else cal.sessions_after_count(factor_date,today)}
     if len(hist) < C.MIN_CROSS_SECTION:
         return {"status": "HISTORY_UNAVAILABLE", "n_hist": len(hist),"factor_source_coverage":source_coverage}, []
     wide = wide_from_history(hist)
@@ -256,7 +293,13 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
     state["model"]["ic_live_12m"] = ic_stats(snaps, "fwd_ret")
     state["model"]["ic_live_3m"] = ic_stats(snaps, "fwd_3m")
 
-    price_f = price_factors_at(wide, index_close, today)
+    factor_date = common_factor_date(hist, universe, today)
+    if factor_date is None and hist_fn is not MD.download_history:
+        factor_date = pd.Timestamp(today).normalize()
+    if factor_date is None:
+        return {"status": "NO_RECENT_COMMON_FACTOR_DATE", "n_scored": 0,
+                "factor_source_coverage": source_coverage}, []
+    price_f = price_factors_at(wide, index_close, factor_date)
     if price_f.empty:
         return {"status": "NO_FACTORS", "n_scored": 0,"factor_source_coverage":source_coverage}, []
     price_f = price_f[price_f["ticker"].isin(universe)]
