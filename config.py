@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import os
 
-ENGINE_VERSION = "3.15.0"   # V3.15: seçim puanı kârlı şirketlere daha çok ağırlık verir; sürüm değişirse motor ay ortasında taramayı yeniler
+ENGINE_VERSION = "3.15.1"   # V3.15.1: aylık faktör kesiti tekil/gecikmeli Yahoo satırından etkilenmez
 STRATEGY_NAME = "ADAPTIVE_BIST_REAL_RETURN_ENGINE_V3"
 
 # ---------------------------------------------------------------- objective (edit here)
@@ -48,6 +48,7 @@ BACKTEST_UNIVERSE_MAX = 800        # V3.7: backtest on all BIST stocks (TradingV
 MIN_CROSS_SECTION = 30
 MIN_MEDIAN_VALUE_TRADED_TL = 20_000_000.0   # 3-month median daily value traded
 MIN_HISTORY_SESSIONS = 260                  # price factors need ~1 year of bars
+MAX_FACTOR_SOURCE_LAG_SESSIONS = 1          # ücretsiz tarih kaynağı en fazla bir tamamlanmış seans gecikebilir
 LIMIT_MOVE_PCT = 9.5
 CORP_ACTION_MOVE_PCT = 10.5
 
