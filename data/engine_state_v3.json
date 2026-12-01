@@ -289,23 +289,6 @@
       "real_growth": -0.05279
     },
     "regime_weights": {
-      "NEUTRAL": {
-        "mom_12_1": -0.08082,
-        "high_52w": 0.03447,
-        "trend_consistency": 0.01389,
-        "low_vol": 0.09818,
-        "low_beta": -0.04225,
-        "dd_resilience": 0.11481,
-        "liquidity": -0.18415,
-        "roe": 0.01584,
-        "earnings_yield": 0.07527,
-        "book_yield": 0.1207,
-        "sales_yield": 0.10398,
-        "op_margin": 0.02018,
-        "low_leverage": -0.02704,
-        "div_yield": 0.0,
-        "real_growth": -0.06841
-      },
       "RISK_OFF": {
         "mom_12_1": -0.06458,
         "high_52w": 0.00434,
@@ -339,6 +322,23 @@
         "low_leverage": 0.00311,
         "div_yield": 0.0,
         "real_growth": -0.0394
+      },
+      "NEUTRAL": {
+        "mom_12_1": -0.08082,
+        "high_52w": 0.03447,
+        "trend_consistency": 0.01389,
+        "low_vol": 0.09818,
+        "low_beta": -0.04225,
+        "dd_resilience": 0.11481,
+        "liquidity": -0.18415,
+        "roe": 0.01584,
+        "earnings_yield": 0.07527,
+        "book_yield": 0.1207,
+        "sales_yield": 0.10398,
+        "op_margin": 0.02018,
+        "low_leverage": -0.02704,
+        "div_yield": 0.0,
+        "real_growth": -0.06841
       }
     },
     "prior_source": "research:2026-11-02",
@@ -438,9 +438,9 @@
       }
     },
     "market": {
-      "NEUTRAL": {
-        "mean": 60.043,
-        "se": 32.987,
+      "all": {
+        "mean": 41.803,
+        "se": 27.591,
         "basis": "real"
       },
       "RISK_OFF": {
@@ -453,9 +453,9 @@
         "se": 21.946,
         "basis": "real"
       },
-      "all": {
-        "mean": 41.803,
-        "se": 27.591,
+      "NEUTRAL": {
+        "mean": 60.043,
+        "se": 32.987,
         "basis": "real"
       }
     },
@@ -464,11 +464,11 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9972,
-      "NEUTRAL": 0.0018,
-      "RISK_ON": 0.001
+      "RISK_OFF": 0.997,
+      "NEUTRAL": 0.0023,
+      "RISK_ON": 0.0007
     },
-    "p_risk_off": 0.9972,
+    "p_risk_off": 0.997,
     "degraded": false,
     "params": {
       "K": 3,
@@ -1426,7 +1426,7 @@
       "basis": "real"
     },
     "expected_inflation_12m": 26.75,
-    "n_scored": 1,
+    "n_scored": 2,
     "hurdles": {
       "cpi": 26.75,
       "usd": 24.09,
@@ -1440,17 +1440,17 @@
     },
     "gate": "multi_hurdle",
     "factor_source_coverage": {
-      "requested": 239,
+      "requested": 497,
       "attempted_recovery": 48,
       "before": {
-        "LATEST_SESSION_MISSING": 236,
-        "SOURCE_MISSING": 2,
-        "FACTOR_WINDOW_READY": 1
+        "LATEST_SESSION_MISSING": 492,
+        "SOURCE_MISSING": 3,
+        "FACTOR_WINDOW_READY": 2
       },
       "after": {
-        "LATEST_SESSION_MISSING": 236,
-        "SOURCE_MISSING": 2,
-        "FACTOR_WINDOW_READY": 1
+        "LATEST_SESSION_MISSING": 492,
+        "SOURCE_MISSING": 3,
+        "FACTOR_WINDOW_READY": 2
       },
       "recovered_factor_windows": 0,
       "source": "YAHOO_ADJUSTED_WHOLE_SERIES_ONLY",
@@ -1463,14 +1463,14 @@
     "fingerprint": "6091.8600|4977047065",
     "mode": "REFRESH",
     "monthly_review": true,
-    "utc": "2026-12-01T07:26:12.876323Z"
+    "utc": "2026-12-01T08:36:52.188516Z"
   },
   "data_quality": {
     "ok": true,
-    "score": 92.0,
-    "rows": 230,
+    "score": 92.2,
+    "rows": 496,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.133,
+    "recommended_missing_rate": 0.1298,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1488,7 +1488,7 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 230
+      "rows": 496
     }
   },
   "cash_rate": {
@@ -1547,9 +1547,9 @@
       {
         "key": "scan",
         "name": "Veri: hisse taraması",
-        "status": "UYARI",
-        "msg": "TradingView 230 hisse döndürdü",
-        "value": 230
+        "status": "OK",
+        "msg": "TradingView 496 hisse döndürdü",
+        "value": 496
       },
       {
         "key": "cpi",
@@ -1700,7 +1700,6 @@
     },
     "red": [],
     "yellow": [
-      "Veri: hisse taraması",
       "Yeni alım güvenlik kapısı"
     ]
   },
@@ -1795,5 +1794,5 @@
     "median_adv_tl": 31636663.0,
     "date": "2026-10-31"
   },
-  "history_recovery_cursor": 96
+  "history_recovery_cursor": 144
 }
