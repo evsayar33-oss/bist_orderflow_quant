@@ -1,5 +1,5 @@
 {
-  "version": "3.15.0",
+  "version": "3.15.1",
   "strategy": "ADAPTIVE_BIST_REAL_RETURN_ENGINE_V3",
   "objective": {
     "horizon_months": 12,
@@ -181,8 +181,98 @@
         "last_close": 8.83
       }
     },
-    "pending": [],
-    "last_rebalance_month": null,
+    "pending": [
+      {
+        "ticker": "MNDRS",
+        "action": "REBAL",
+        "reason": "COHORT_WEIGHT",
+        "target_w": 0.05
+      },
+      {
+        "ticker": "BESLR",
+        "action": "REBAL",
+        "reason": "COHORT_WEIGHT",
+        "target_w": 0.05
+      },
+      {
+        "ticker": "EPLAS",
+        "action": "REBAL",
+        "reason": "COHORT_WEIGHT",
+        "target_w": 0.05
+      },
+      {
+        "ticker": "ASGYO",
+        "action": "REBAL",
+        "reason": "COHORT_WEIGHT",
+        "target_w": 0.05
+      },
+      {
+        "ticker": "ULUFA",
+        "action": "BUY",
+        "reason": "NEW_ENTRY",
+        "target_w": 0.125,
+        "stop_pct": null,
+        "entry_pct": 73.9,
+        "entry_conf": 0.5704,
+        "entry_exp_real": 23.38,
+        "entry_exp_nominal": 56.39,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.413
+      },
+      {
+        "ticker": "KZGYO",
+        "action": "BUY",
+        "reason": "NEW_ENTRY",
+        "target_w": 0.125,
+        "stop_pct": null,
+        "entry_pct": 73.52,
+        "entry_conf": 0.5271,
+        "entry_exp_real": 23.38,
+        "entry_exp_nominal": 56.39,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.413
+      },
+      {
+        "ticker": "GSDDE",
+        "action": "BUY",
+        "reason": "NEW_ENTRY",
+        "target_w": 0.05,
+        "stop_pct": null,
+        "entry_pct": 60.38,
+        "entry_conf": 0.5325,
+        "entry_exp_real": 23.26,
+        "entry_exp_nominal": 56.24,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.403
+      },
+      {
+        "ticker": "ANSGR",
+        "action": "BUY",
+        "reason": "NEW_ENTRY",
+        "target_w": 0.05,
+        "stop_pct": null,
+        "entry_pct": 68.76,
+        "entry_conf": 0.5621,
+        "entry_exp_real": 23.26,
+        "entry_exp_nominal": 56.24,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.403
+      },
+      {
+        "ticker": "NTGAZ",
+        "action": "BUY",
+        "reason": "NEW_ENTRY",
+        "target_w": 0.05,
+        "stop_pct": null,
+        "entry_pct": 69.14,
+        "entry_conf": 0.5617,
+        "entry_exp_real": 23.26,
+        "entry_exp_nominal": 56.24,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.403
+      }
+    ],
+    "last_rebalance_month": "2026-12",
     "start_date": "2026-09-28",
     "nav": 0.8088955946655589,
     "last_date": "2026-11-30",
@@ -248,6 +338,30 @@
         "w": {
           "ULUFA": 0.5,
           "KZGYO": 0.5
+        }
+      },
+      {
+        "month": "2026-12",
+        "tickers": [
+          "ALBRK",
+          "GSDDE",
+          "GOLTS",
+          "ANSGR",
+          "NTGAZ"
+        ],
+        "confidence": {
+          "ALBRK": 0.5797,
+          "GSDDE": 0.5325,
+          "GOLTS": 0.6456,
+          "ANSGR": 0.5621,
+          "NTGAZ": 0.5617
+        },
+        "w": {
+          "ALBRK": 0.2,
+          "GSDDE": 0.2,
+          "GOLTS": 0.2,
+          "ANSGR": 0.2,
+          "NTGAZ": 0.2
         }
       }
     ]
@@ -347,7 +461,7 @@
     "promotions": 0,
     "rollbacks": 0,
     "promotion_date": "2026-11-02",
-    "last_fit": "2026-12-01",
+    "last_fit": "2026-12-02",
     "ic_live_12m": {
       "n_dates": 0
     },
@@ -438,11 +552,6 @@
       }
     },
     "market": {
-      "all": {
-        "mean": 41.803,
-        "se": 27.591,
-        "basis": "real"
-      },
       "RISK_OFF": {
         "mean": 29.973,
         "se": 17.602,
@@ -451,6 +560,11 @@
       "RISK_ON": {
         "mean": 34.153,
         "se": 21.946,
+        "basis": "real"
+      },
+      "all": {
+        "mean": 41.803,
+        "se": 27.591,
         "basis": "real"
       },
       "NEUTRAL": {
@@ -464,11 +578,11 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.997,
+      "RISK_OFF": 0.9968,
       "NEUTRAL": 0.0023,
-      "RISK_ON": 0.0007
+      "RISK_ON": 0.0008
     },
-    "p_risk_off": 0.997,
+    "p_risk_off": 0.9968,
     "degraded": false,
     "params": {
       "K": 3,
@@ -572,7 +686,7 @@
       "RISK_OFF",
       "RISK_OFF"
     ],
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-02",
     "persistence": 0.9252,
     "source": "hmm_yfinance",
     "state_stats": {
@@ -665,7 +779,7 @@
       "div_yield": "dividends_yield_current",
       "shares": "total_shares_outstanding_fundamental"
     },
-    "checked": "2026-11-24T23:58:20.754959"
+    "checked": "2026-12-02T13:09:59.380030"
   },
   "sector_map": {
     "ASELS": "Electronic Technology",
@@ -1396,11 +1510,11 @@
     }
   },
   "last_rebalance": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "mode": "REFRESH",
-    "engine_version": "3.15.0",
+    "engine_version": "3.15.1",
     "hurdle_mode": "max",
-    "status": "INSUFFICIENT_CURRENT_CROSS_SECTION",
+    "status": "OK",
     "model_version": "prior-research-2026-11-02+RISK_OFF",
     "coverage": {
       "mom_12_1": 1.0,
@@ -1410,14 +1524,14 @@
       "low_beta": 1.0,
       "dd_resilience": 1.0,
       "liquidity": 1.0,
-      "roe": 1.0,
-      "earnings_yield": 1.0,
-      "book_yield": 1.0,
-      "sales_yield": 1.0,
-      "op_margin": 1.0,
-      "low_leverage": 1.0,
+      "roe": 0.97,
+      "earnings_yield": 0.983,
+      "book_yield": 0.983,
+      "sales_yield": 0.983,
+      "op_margin": 0.975,
+      "low_leverage": 0.989,
       "div_yield": 1.0,
-      "real_growth": 1.0
+      "real_growth": 0.964
     },
     "calibrated": true,
     "market_12m": {
@@ -1426,51 +1540,142 @@
       "basis": "real"
     },
     "expected_inflation_12m": 26.75,
-    "n_scored": 2,
+    "n_scored": 525,
     "hurdles": {
       "cpi": 26.75,
-      "usd": 24.09,
-      "gold": 24.09,
-      "deposit": 31.19,
-      "hurdle": 31.19,
-      "floor": 31.19,
+      "usd": 24.15,
+      "gold": 24.15,
+      "deposit": 31.33,
+      "hurdle": 31.33,
+      "floor": 31.33,
       "binding": "deposit",
       "mode": "max",
       "edge": 3.0
     },
     "gate": "multi_hurdle",
     "factor_source_coverage": {
-      "requested": 497,
-      "attempted_recovery": 48,
+      "requested": 564,
+      "attempted_recovery": 0,
       "before": {
-        "LATEST_SESSION_MISSING": 492,
-        "SOURCE_MISSING": 3,
-        "FACTOR_WINDOW_READY": 2
+        "FACTOR_WINDOW_READY": 525,
+        "INSUFFICIENT_HISTORY": 36,
+        "SOURCE_MISSING": 3
       },
       "after": {
-        "LATEST_SESSION_MISSING": 492,
-        "SOURCE_MISSING": 3,
-        "FACTOR_WINDOW_READY": 2
+        "FACTOR_WINDOW_READY": 525,
+        "INSUFFICIENT_HISTORY": 36,
+        "SOURCE_MISSING": 3
       },
       "recovered_factor_windows": 0,
+      "factor_date": "2026-12-01",
+      "source_lag_sessions": 0,
       "source": "YAHOO_ADJUSTED_WHOLE_SERIES_ONLY",
       "recovery_error": null
-    }
+    },
+    "engine": "tranche",
+    "month": "2026-12",
+    "expiring_next": [],
+    "extended": [],
+    "picks": [
+      "ALBRK",
+      "GSDDE",
+      "GOLTS",
+      "ANSGR",
+      "NTGAZ"
+    ],
+    "confidence": {
+      "ALBRK": 0.5797,
+      "GSDDE": 0.5325,
+      "GOLTS": 0.6456,
+      "ANSGR": 0.5621,
+      "NTGAZ": 0.5617
+    },
+    "confidence_grade": {
+      "ALBRK": "Orta",
+      "GSDDE": "Düşük",
+      "GOLTS": "Yüksek",
+      "ANSGR": "Orta",
+      "NTGAZ": "Orta"
+    },
+    "suggested_split": {
+      "ALBRK": 0.2089,
+      "GSDDE": 0.0852,
+      "GOLTS": 0.3816,
+      "ANSGR": 0.1627,
+      "NTGAZ": 0.1617
+    },
+    "buys": [
+      "ULUFA",
+      "KZGYO",
+      "GSDDE",
+      "ANSGR",
+      "NTGAZ"
+    ],
+    "sells": [],
+    "sell_reasons": {},
+    "holds": [
+      "MNDRS",
+      "ISFIN",
+      "GOLTS",
+      "BESLR",
+      "ALBRK",
+      "PCILT",
+      "MTRKS",
+      "EPLAS",
+      "KFEIN",
+      "ASGYO"
+    ],
+    "target_weights": {
+      "MNDRS": 0.05,
+      "ISFIN": 0.05,
+      "GOLTS": 0.1,
+      "BESLR": 0.05,
+      "ALBRK": 0.1,
+      "PCILT": 0.05,
+      "MTRKS": 0.05,
+      "EPLAS": 0.05,
+      "KFEIN": 0.05,
+      "ASGYO": 0.05,
+      "ULUFA": 0.125,
+      "KZGYO": 0.125,
+      "GSDDE": 0.05,
+      "ANSGR": 0.05,
+      "NTGAZ": 0.05
+    },
+    "exit_month": {
+      "MNDRS": "2027-03",
+      "ISFIN": "2027-03",
+      "GOLTS": "2027-06",
+      "BESLR": "2027-03",
+      "ALBRK": "2027-06",
+      "PCILT": "2027-04",
+      "MTRKS": "2027-04",
+      "EPLAS": "2027-04",
+      "KFEIN": "2027-04",
+      "ASGYO": "2027-04",
+      "ULUFA": "2027-05",
+      "KZGYO": "2027-05",
+      "GSDDE": "2027-06",
+      "ANSGR": "2027-06",
+      "NTGAZ": "2027-06"
+    },
+    "n_cohorts": 4,
+    "cash_target": 0.0
   },
   "last_run": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "status": "OK",
     "fingerprint": "6091.8600|4977047065",
     "mode": "REFRESH",
     "monthly_review": true,
-    "utc": "2026-12-01T08:36:52.188516Z"
+    "utc": "2026-12-02T13:16:17.874891Z"
   },
   "data_quality": {
     "ok": true,
     "score": 92.2,
-    "rows": 496,
+    "rows": 564,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1298,
+    "recommended_missing_rate": 0.1294,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1488,22 +1693,22 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 496
+      "rows": 564
     }
   },
   "cash_rate": {
     "series": "TP.APIFON4",
     "source": "evds",
-    "last_month": "2026-11-01",
-    "net_yield_pct": 31.19
+    "last_month": "2026-12-01",
+    "net_yield_pct": 31.33
   },
   "hurdles": {
     "cpi": 26.75,
-    "usd": 24.09,
-    "gold": 24.09,
-    "deposit": 31.19,
-    "hurdle": 31.19,
-    "floor": 31.19,
+    "usd": 24.15,
+    "gold": 24.15,
+    "deposit": 31.33,
+    "hurdle": 31.33,
+    "floor": 31.33,
     "binding": "deposit",
     "mode": "max",
     "edge": 3.0
@@ -1517,39 +1722,66 @@
     "n_resolved": 0
   },
   "last_picks": {
-    "month": "2026-11",
+    "month": "2026-12",
     "picks": [
       {
-        "ticker": "KZGYO",
-        "confidence": 0.4758,
-        "grade": "Düşük",
-        "split": 0.5,
-        "score_pct": 75.0,
-        "sector": "Finance",
-        "exp_nominal_12m": 97.5
+        "ticker": "GOLTS",
+        "confidence": 0.6456,
+        "grade": "Yüksek",
+        "split": 0.3816,
+        "score_pct": 90.5,
+        "sector": "Non-Energy Minerals",
+        "exp_nominal_12m": 63.5
       },
       {
-        "ticker": "ULUFA",
-        "confidence": 0.4944,
-        "grade": "Düşük",
-        "split": 0.5,
-        "score_pct": 75.0,
+        "ticker": "ALBRK",
+        "confidence": 0.5797,
+        "grade": "Orta",
+        "split": 0.2089,
+        "score_pct": 73.3,
         "sector": "Finance",
-        "exp_nominal_12m": 97.5
+        "exp_nominal_12m": 56.4
+      },
+      {
+        "ticker": "NTGAZ",
+        "confidence": 0.5617,
+        "grade": "Orta",
+        "split": 0.1617,
+        "score_pct": 69.1,
+        "sector": "Utilities",
+        "exp_nominal_12m": 56.2
+      },
+      {
+        "ticker": "ANSGR",
+        "confidence": 0.5621,
+        "grade": "Orta",
+        "split": 0.1627,
+        "score_pct": 68.8,
+        "sector": "Finance",
+        "exp_nominal_12m": 56.2
+      },
+      {
+        "ticker": "GSDDE",
+        "confidence": 0.5325,
+        "grade": "Düşük",
+        "split": 0.0852,
+        "score_pct": 60.4,
+        "sector": "Transportation",
+        "exp_nominal_12m": 56.2
       }
     ]
   },
   "last_eod_date": "2026-11-30",
   "health": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "overall": "UYARI",
     "checks": [
       {
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 496 hisse döndürdü",
-        "value": 496
+        "msg": "TradingView 564 hisse döndürdü",
+        "value": 564
       },
       {
         "key": "cpi",
@@ -1562,22 +1794,22 @@
         "key": "fund",
         "name": "Veri: bilanço verileri",
         "status": "OK",
-        "msg": "hisselerin %100'inde bilanço verisi var",
-        "value": 1.0
+        "msg": "hisselerin %98'inde bilanço verisi var",
+        "value": 0.9808749999999999
       },
       {
         "key": "run",
         "name": "Günlük çalışma",
         "status": "OK",
-        "msg": "son kapanış işlemi 2026-11-30 (1 iş günü önce)",
-        "value": 1
+        "msg": "son kapanış işlemi 2026-11-30 (2 iş günü önce)",
+        "value": 2
       },
       {
         "key": "review",
         "name": "Aylık tarama",
         "status": "OK",
-        "msg": "bu ayın taraması henüz yapılmadı (ayın 0. iş günü)",
-        "value": false
+        "msg": "bu ayın taraması yapıldı",
+        "value": true
       },
       {
         "key": "calendar",
@@ -1642,8 +1874,8 @@
         "key": "model_age",
         "name": "Model güncelliği",
         "status": "OK",
-        "msg": "model 29 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
-        "value": 29
+        "msg": "model 30 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
+        "value": 30
       },
       {
         "key": "live",
@@ -1786,13 +2018,13 @@
   "risk_exposure": 1.0,
   "capital_advice": {
     "min_tl": 80000.0,
-    "recommended_tl": 510000.0,
+    "recommended_tl": 330000.0,
     "max_tl": 48000000.0,
     "candidates": 30,
-    "median_price_tl": 8.68,
-    "max_price_tl": 335.0,
-    "median_adv_tl": 31636663.0,
-    "date": "2026-10-31"
+    "median_price_tl": 8.96,
+    "max_price_tl": 216.0,
+    "median_adv_tl": 31943305.0,
+    "date": "2026-12-02"
   },
   "history_recovery_cursor": 144
 }
