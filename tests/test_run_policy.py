@@ -1,7 +1,10 @@
 """Regression coverage for delayed/early scheduled runs and refresh mode."""
 import unittest
+from datetime import datetime, date
+from zoneinfo import ZoneInfo
+from calendar_tr import is_session
 
-from run_policy import may_write_orders, may_send_routine_status, incomplete_monthly_review
+from run_policy import may_write_orders, may_send_routine_status, incomplete_monthly_review, eod_watchdog_status
 
 
 class RunPolicyTests(unittest.TestCase):
@@ -25,6 +28,23 @@ class RunPolicyTests(unittest.TestCase):
         self.assertFalse(incomplete_monthly_review({"portfolio":{"last_rebalance_month":"2026-12"},
                                                    "last_rebalance":{"status":"OK","n_scored":497}},day,30))
         self.assertFalse(may_write_orders(True))
+
+    def test_eod_watchdog_preopen_recovery(self):
+        now=datetime(2026,12,2,9,10,tzinfo=ZoneInfo("Europe/Istanbul"))
+        self.assertEqual(eod_watchdog_status("2026-11-30",now,is_session),
+                         ("RECOVERY_ELIGIBLE",date(2026,12,1)))
+        self.assertEqual(eod_watchdog_status("2026-12-01",now,is_session)[0],"CURRENT")
+
+    def test_eod_watchdog_never_recovers_during_open_session(self):
+        now=datetime(2026,12,2,11,0,tzinfo=ZoneInfo("Europe/Istanbul"))
+        self.assertEqual(eod_watchdog_status("2026-11-30",now,is_session)[0],"STALE_EOD")
+        self.assertEqual(eod_watchdog_status("2026-12-02",now,is_session)[0],"FUTURE_EOD")
+
+    def test_eod_watchdog_weekend_and_close_cutoff(self):
+        zone=ZoneInfo("Europe/Istanbul")
+        self.assertEqual(eod_watchdog_status("2026-12-04",datetime(2026,12,7,9,0,tzinfo=zone),is_session)[0],"CURRENT")
+        self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,18,14,tzinfo=zone),is_session)[0],"CURRENT")
+        self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,18,15,tzinfo=zone),is_session)[0],"STALE_EOD")
 
     def test_truthy_refresh_is_safe(self):
         self.assertFalse(may_write_orders(1))
