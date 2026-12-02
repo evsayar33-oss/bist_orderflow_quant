@@ -1,13 +1,27 @@
 name: BIST bekçisi
 
-# Günlük tarama 54 saattir commit atmadıysa Telegram uyarısı (tek kaçan gün zararsız; tatil sonrası yanlış alarm olmaz).
+# Yalnız gerçek kapanış kaydını denetle (yenileme commitleri kapanış değildir).
+# Önceki seans kaçtıysa, yalnız açılıştan önce normal günlük akışı tetikle.
 on:
   schedule:
+    - cron: '5 6 * * 2-6'       # Salı-Cumartesi 09:05 TR
     - cron: '17 9 * * 2-6'      # Salı-Cumartesi 12:17 TR
+  workflow_run:
+    workflows: ['Repository Guardian (capacity and schedules)']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/watchdog.yml', 'run_policy.py']
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: write
+
+concurrency:
+  group: bist-eod-watchdog
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -16,27 +30,64 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+          persist-credentials: false
           fetch-depth: 50
       - name: Start bounded resource telemetry
         continue-on-error: true
         run: python3 scripts/resource_probe.py start
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas numpy
       - name: Denetle
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import os, subprocess, time, urllib.request, urllib.parse
-          ts = subprocess.run(["git", "log", "-1", "--format=%ct", "--grep=V3 daily run"], capture_output=True, text=True).stdout.strip()
-          age = (time.time() - int(ts)) / 3600 if ts else 1e9
-          print(f"son günlük çalışma {age:.1f} saat önce")
+          import json, os, urllib.request, urllib.parse
+          from datetime import datetime, time
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from calendar_tr import is_session
+          from run_policy import eod_watchdog_status
+          zone=ZoneInfo('Europe/Istanbul')
+          now=datetime.now(zone)
+          state=json.loads(Path('data/engine_state_v3.json').read_text())
+          last=state.get('last_eod_date')
+          status, expected=eod_watchdog_status(last,now,is_session)
+          print(f'EOD_WATCHDOG {status} last={last} expected={expected} local={now.isoformat()}')
+          if status == 'CURRENT':
+              raise SystemExit(0)
+          if status == 'FUTURE_EOD':
+              raise SystemExit('EOD timestamp is ahead of the most recent closed session')
+          if status == 'RECOVERY_ELIGIBLE':
+              endpoint=f'https://api.github.com/repos/{os.environ["GITHUB_REPOSITORY"]}/actions/workflows/daily_scan.yml'
+              headers={'Authorization': f'Bearer {os.environ["GH_TOKEN"]}',
+                       'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+              for active in ('queued','in_progress','requested','pending','waiting'):
+                  req=urllib.request.Request(endpoint+f'/runs?branch=main&status={active}&per_page=1',headers=headers)
+                  with urllib.request.urlopen(req,timeout=15) as result:
+                      if json.load(result).get('total_count'):
+                          print('EOD_RECOVERY_PENDING: existing producer is active; receipt not yet verified')
+                          raise SystemExit(0)
+              req=urllib.request.Request(endpoint+'/dispatches',data=b'{"ref":"main"}',method='POST',headers=headers)
+              with urllib.request.urlopen(req,timeout=15) as result:
+                  print(f'EOD_RECOVERY_PENDING: dispatch HTTP {result.status}; receipt not yet verified')
+              raise SystemExit(0)
+          # Open-session price is not a valid historical close. Leave the gap
+          # visible and preserve the existing long-outage Telegram warning.
+          print('::warning::Latest BIST session is missing; no automatic recovery outside the pre-open window')
+          age=(now-datetime.combine(datetime.fromisoformat(last).date(),time(18,15),zone)).total_seconds()/3600 if last else float('inf')
           if age > 54:
-              msg = f"🚨 <b>BIST sistemi</b>: günlük tarama {age:.0f} saattir tamamlanmadı. Actions sayfasını kontrol et."
-              tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("CHAT_ID")
+              msg=f"🚨 <b>BIST sistemi</b>: son kapanış kaydı {age:.0f} saat önce. Actions sayfasını kontrol et."
+              tok, chat=os.environ.get('TELEGRAM_TOKEN'),os.environ.get('CHAT_ID')
               if tok and chat:
-                  data = urllib.parse.urlencode({"chat_id": chat, "text": msg, "parse_mode": "HTML"}).encode()
-                  urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data, timeout=20)
-              raise SystemExit(1)
+                  data=urllib.parse.urlencode({"chat_id":chat,"text":msg,"parse_mode":"HTML"}).encode()
+                  urllib.request.urlopen(f'https://api.telegram.org/bot{tok}/sendMessage', data, timeout=20)
+          raise SystemExit('STALE_EOD: missing close remains unverified')
           PY
       - name: Report runner capacity
         if: always()

@@ -23,3 +23,27 @@ def incomplete_monthly_review(state, day, minimum):
         return True
     n=review.get("n_scored")
     return review.get("status")=="OK" and isinstance(n,(int,float)) and n<minimum
+
+
+def eod_watchdog_status(last_eod_date, now, is_session):
+    """Detect the most recent due close, without treating refresh as evidence.
+
+    ``now`` must be in the local BIST timezone. Recovery may only request the
+    standard daily workflow before 10:00, when its existing late-run policy
+    can consume the previous session. Never force a historical fill.
+    """
+    from datetime import date, timedelta
+
+    today = now.date()
+    minute = now.hour * 60 + now.minute
+    expected = today
+    if minute < 18 * 60 + 15 or not is_session(today):
+        expected -= timedelta(days=1)
+        while not is_session(expected):
+            expected -= timedelta(days=1)
+    observed = date.fromisoformat(last_eod_date) if last_eod_date else None
+    if observed and observed > expected:
+        return "FUTURE_EOD", expected
+    if observed == expected:
+        return "CURRENT", expected
+    return ("RECOVERY_ELIGIBLE" if minute < 10 * 60 else "STALE_EOD"), expected
