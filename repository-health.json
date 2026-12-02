@@ -1,11 +1,11 @@
 {
   "repository": "evsayar33-oss/bist_orderflow_quant",
-  "observed_at": "2026-11-30T18:59:06.324416+00:00",
+  "observed_at": "2026-12-02T02:04:12.251512+00:00",
   "metrics": {
-    "repository_bytes": 21271552,
+    "repository_bytes": 21425152,
     "cache_bytes": 0,
-    "artifact_bytes": 116048,
-    "artifact_count": 30,
+    "artifact_bytes": 121613,
+    "artifact_count": 31,
     "release_count": 0,
     "release_asset_bytes": 0
   },
@@ -28,6 +28,7 @@
     ".github/workflows/pit_universe_research.yml": "active",
     ".github/workflows/price_breakout_paper.yml": "active",
     ".github/workflows/repository_guardian.yml": "active",
+    ".github/workflows/research_coverage_ci.yml": "active",
     ".github/workflows/variant_lab.yml": "active",
     ".github/workflows/watchdog.yml": "active"
   },
@@ -38,6 +39,6 @@
     "checkpoint_uncompressed_bytes": 603979776
   },
   "large_files": [],
-  "default_branch_commit_age_days": 1,
+  "default_branch_commit_age_days": 0,
   "status": "ok"
 }
