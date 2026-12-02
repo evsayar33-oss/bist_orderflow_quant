@@ -1,13 +1,15 @@
 name: BIST bekçisi
 
 # Yalnız gerçek kapanış kaydını denetle (yenileme commitleri kapanış değildir).
-# Önceki seans kaçtıysa, yalnız açılıştan önce normal günlük akışı tetikle.
+# Açılıştan önce veya bugünkü kapanıştan sonra normal günlük akışı tetikle.
 on:
   schedule:
     - cron: '5 6 * * 2-6'       # Salı-Cumartesi 09:05 TR
     - cron: '17 9 * * 2-6'      # Salı-Cumartesi 12:17 TR
+    - cron: '10 16 * * 1-5'     # 19:10 TR same-session recovery
+    - cron: '15 19 * * 1-5'     # 22:15 TR second recovery check
   workflow_run:
-    workflows: ['Repository Guardian (capacity and schedules)']
+    workflows: ['Repository Guardian (capacity and schedules)', 'Native data-first strategy research (NO ORDERS)']
     types: [completed]
     branches: [main]
   push:
@@ -79,7 +81,7 @@ jobs:
               raise SystemExit(0)
           # Open-session price is not a valid historical close. Leave the gap
           # visible and preserve the existing long-outage Telegram warning.
-          print('::warning::Latest BIST session is missing; no automatic recovery outside the pre-open window')
+          print('::warning::Latest BIST session is missing; no automatic recovery outside the safe pre-open or current-close window')
           age=(now-datetime.combine(datetime.fromisoformat(last).date(),time(18,15),zone)).total_seconds()/3600 if last else float('inf')
           if age > 54:
               msg=f"🚨 <b>BIST sistemi</b>: son kapanış kaydı {age:.0f} saat önce. Actions sayfasını kontrol et."
