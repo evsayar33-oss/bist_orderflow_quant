@@ -578,12 +578,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9226,
-      "NEUTRAL": 0.031,
-      "RISK_ON": 0.0464
+      "RISK_OFF": 0.9969,
+      "NEUTRAL": 0.0023,
+      "RISK_ON": 0.0008
     },
-    "p_risk_off": 0.9226,
-    "degraded": true,
+    "p_risk_off": 0.9969,
+    "degraded": false,
     "params": {
       "K": 3,
       "means": [
@@ -672,8 +672,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.28,
-    "exp_mkt_12m_pct": 22.44,
+    "exp_mkt_5d_pct": 0.262,
+    "exp_mkt_12m_pct": 22.39,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -688,7 +688,7 @@
     ],
     "as_of": "2026-12-02",
     "persistence": 0.9252,
-    "source": "hmm_propagated",
+    "source": "hmm_yfinance",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -758,7 +758,7 @@
       "manual": "unavailable",
       "evds": "ok (last 2026-10)",
       "fred": "error: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
-      "dbnomics": "ok (last 2023-12)",
+      "dbnomics": "error: 429 Client Error: Too Many Requests for url: https://api.db.nomics.world/v22/series/OECD/MEI/TUR.CPALTT01.IXOB.M?observa",
       "cache": "ok (last 2026-10)"
     },
     "status": "OK"
@@ -1452,7 +1452,9 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0
+      "hit_beat_all_pct": 0.0,
+      "hit_beat_xu100_pct": 0.0,
+      "avg_xu_excess_pct": -3.67
     },
     "open_positions": {
       "MNDRS": {
@@ -1666,14 +1668,14 @@
     "fingerprint": "6091.8600|4977047065",
     "mode": "REFRESH",
     "monthly_review": false,
-    "utc": "2026-12-02T14:14:35.610728Z"
+    "utc": "2026-12-02T15:09:05.371103Z"
   },
   "data_quality": {
     "ok": true,
     "score": 92.2,
-    "rows": 568,
+    "rows": 574,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1303,
+    "recommended_missing_rate": 0.1307,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1691,22 +1693,22 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 568
+      "rows": 574
     }
   },
   "cash_rate": {
     "series": "TP.APIFON4",
     "source": "evds",
     "last_month": "2026-12-01",
-    "net_yield_pct": 31.33
+    "net_yield_pct": 31.39
   },
   "hurdles": {
     "cpi": 26.75,
     "usd": 24.15,
     "gold": 24.15,
-    "deposit": 31.33,
-    "hurdle": 31.33,
-    "floor": 31.33,
+    "deposit": 31.39,
+    "hurdle": 31.39,
+    "floor": 31.39,
     "binding": "deposit",
     "mode": "max",
     "edge": 3.0
@@ -1778,8 +1780,8 @@
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 568 hisse döndürdü",
-        "value": 568
+        "msg": "TradingView 574 hisse döndürdü",
+        "value": 574
       },
       {
         "key": "cpi",
@@ -2019,8 +2021,8 @@
     "recommended_tl": 330000.0,
     "max_tl": 48000000.0,
     "candidates": 30,
-    "median_price_tl": 8.92,
-    "max_price_tl": 214.3,
+    "median_price_tl": 8.93,
+    "max_price_tl": 214.2,
     "median_adv_tl": 31943305.0,
     "date": "2026-12-02"
   },
