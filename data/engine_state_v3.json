@@ -578,12 +578,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9968,
-      "NEUTRAL": 0.0023,
-      "RISK_ON": 0.0008
+      "RISK_OFF": 0.9226,
+      "NEUTRAL": 0.031,
+      "RISK_ON": 0.0464
     },
-    "p_risk_off": 0.9968,
-    "degraded": false,
+    "p_risk_off": 0.9226,
+    "degraded": true,
     "params": {
       "K": 3,
       "means": [
@@ -672,8 +672,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.262,
-    "exp_mkt_12m_pct": 22.39,
+    "exp_mkt_5d_pct": 0.28,
+    "exp_mkt_12m_pct": 22.44,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -688,7 +688,7 @@
     ],
     "as_of": "2026-12-02",
     "persistence": 0.9252,
-    "source": "hmm_yfinance",
+    "source": "hmm_propagated",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -758,7 +758,7 @@
       "manual": "unavailable",
       "evds": "ok (last 2026-10)",
       "fred": "error: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
-      "dbnomics": "error: HTTPSConnectionPool(host='api.db.nomics.world', port=443): Read timed out. (read timeout=40)",
+      "dbnomics": "ok (last 2023-12)",
       "cache": "ok (last 2026-10)"
     },
     "status": "OK"
@@ -1452,9 +1452,7 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0,
-      "hit_beat_xu100_pct": 0.0,
-      "avg_xu_excess_pct": -3.67
+      "hit_beat_all_pct": 0.0
     },
     "open_positions": {
       "MNDRS": {
@@ -1667,15 +1665,15 @@
     "status": "OK",
     "fingerprint": "6091.8600|4977047065",
     "mode": "REFRESH",
-    "monthly_review": true,
-    "utc": "2026-12-02T13:16:17.874891Z"
+    "monthly_review": false,
+    "utc": "2026-12-02T14:14:35.610728Z"
   },
   "data_quality": {
     "ok": true,
     "score": 92.2,
-    "rows": 564,
+    "rows": 568,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1294,
+    "recommended_missing_rate": 0.1303,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1693,7 +1691,7 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 564
+      "rows": 568
     }
   },
   "cash_rate": {
@@ -1780,8 +1778,8 @@
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 564 hisse döndürdü",
-        "value": 564
+        "msg": "TradingView 568 hisse döndürdü",
+        "value": 568
       },
       {
         "key": "cpi",
@@ -2021,8 +2019,8 @@
     "recommended_tl": 330000.0,
     "max_tl": 48000000.0,
     "candidates": 30,
-    "median_price_tl": 8.96,
-    "max_price_tl": 216.0,
+    "median_price_tl": 8.92,
+    "max_price_tl": 214.3,
     "median_adv_tl": 31943305.0,
     "date": "2026-12-02"
   },
