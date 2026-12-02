@@ -53,6 +53,15 @@ class RunPolicyTests(unittest.TestCase):
         self.assertEqual(eod_watchdog_status("2026-12-02",datetime(2026,12,2,22,10,tzinfo=zone),is_session)[0],"CURRENT")
         self.assertEqual(eod_watchdog_status("2026-12-03",datetime(2026,12,5,21,0,tzinfo=zone),is_session)[0],"STALE_EOD")
 
+    def test_external_heartbeat_uses_trusted_main_and_receipt_gate(self):
+        from pathlib import Path
+        workflow=(Path(__file__).resolve().parents[1]/".github/workflows/watchdog.yml").read_text()
+        self.assertIn("branches: [main, ops-recovery]",workflow)
+        self.assertIn("ops/recovery-heartbeats/**",workflow)
+        self.assertIn("ref: main",workflow)
+        self.assertIn("eod_watchdog_status(last,now,is_session)",workflow)
+        self.assertIn("EOD_RECOVERY_PENDING",workflow)
+
     def test_truthy_refresh_is_safe(self):
         self.assertFalse(may_write_orders(1))
         self.assertFalse(may_send_routine_status(1))
