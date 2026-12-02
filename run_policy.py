@@ -29,8 +29,8 @@ def eod_watchdog_status(last_eod_date, now, is_session):
     """Detect the most recent due close, without treating refresh as evidence.
 
     ``now`` must be in the local BIST timezone. Recovery may only request the
-    standard daily workflow before 10:00, when its existing late-run policy
-    can consume the previous session. Never force a historical fill.
+    standard daily workflow before 10:00 or after the current session closes.
+    Never force a historical fill.
     """
     from datetime import date, timedelta
 
@@ -46,4 +46,5 @@ def eod_watchdog_status(last_eod_date, now, is_session):
         return "FUTURE_EOD", expected
     if observed == expected:
         return "CURRENT", expected
-    return ("RECOVERY_ELIGIBLE" if minute < 10 * 60 else "STALE_EOD"), expected
+    safe_window = minute < 10 * 60 or (expected == today and minute >= 18 * 60 + 15)
+    return ("RECOVERY_ELIGIBLE" if safe_window else "STALE_EOD"), expected

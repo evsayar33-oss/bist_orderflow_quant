@@ -44,7 +44,14 @@ class RunPolicyTests(unittest.TestCase):
         zone=ZoneInfo("Europe/Istanbul")
         self.assertEqual(eod_watchdog_status("2026-12-04",datetime(2026,12,7,9,0,tzinfo=zone),is_session)[0],"CURRENT")
         self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,18,14,tzinfo=zone),is_session)[0],"CURRENT")
-        self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,18,15,tzinfo=zone),is_session)[0],"STALE_EOD")
+        self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,18,15,tzinfo=zone),is_session)[0],"RECOVERY_ELIGIBLE")
+
+    def test_afterclose_watchdog_recovers_only_current_session(self):
+        zone=ZoneInfo("Europe/Istanbul")
+        self.assertEqual(eod_watchdog_status("2026-12-01",datetime(2026,12,2,22,10,tzinfo=zone),is_session),
+                         ("RECOVERY_ELIGIBLE",date(2026,12,2)))
+        self.assertEqual(eod_watchdog_status("2026-12-02",datetime(2026,12,2,22,10,tzinfo=zone),is_session)[0],"CURRENT")
+        self.assertEqual(eod_watchdog_status("2026-12-03",datetime(2026,12,5,21,0,tzinfo=zone),is_session)[0],"STALE_EOD")
 
     def test_truthy_refresh_is_safe(self):
         self.assertFalse(may_write_orders(1))
