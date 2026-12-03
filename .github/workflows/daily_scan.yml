@@ -9,6 +9,10 @@ on:
     - cron: '13 18 * * 1-5'   # 21:13 TR (yedek)
   workflow_dispatch:
     inputs:
+      eod_recovery:
+        description: 'Normal kapanış kurtarması; uzak ana dalda kapanış kaydını doğrula'
+        type: boolean
+        default: false
       yeniden_tara:
         description: 'Bu ayın hisse taramasını şimdi yeniden yap (bekleyen alımlar iptal edilip yeni kurallarla seçilir)'
         type: boolean
@@ -48,6 +52,21 @@ jobs:
           echo "Expected cron (UTC): ${EXPECTED_CRON_UTC:-manual dispatch}"
           echo "Actual start UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"
           echo "Actual start Turkey: $(TZ=Europe/Istanbul date '+%Y-%m-%d %H:%M:%S %Z')"
+      - name: Wait for an early scheduled run to reach the existing close cutoff
+        run: |
+          python - <<'PY'
+          import os, time
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from calendar_tr import is_session
+          from run_policy import scheduled_close_wait_seconds
+          wait = scheduled_close_wait_seconds(
+              os.environ["GITHUB_EVENT_NAME"], datetime.now(ZoneInfo("Europe/Istanbul")), is_session
+          )
+          if wait:
+              print(f"EARLY_SCHEDULE_WAIT {wait}s; no pre-close observation will count as EOD", flush=True)
+              time.sleep(wait)
+          PY
       - name: Run engine
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -56,13 +75,28 @@ jobs:
           BOQ_RESCAN: ${{ github.event.inputs.yeniden_tara || 'false' }}
         run: python main.py
       - name: Commit data
+        run: bash scripts/publish_daily_state.sh
+      - name: Verify the scheduled closing receipt on remote main
+        if: github.event_name == 'schedule' || inputs.eod_recovery == true
         run: |
-          git config --local user.email "quantbot@users.noreply.github.com"
-          git config --local user.name "QuantBot AI"
-          git add data/
-          git diff --cached --quiet && exit 0
-          git commit -m "🏛️ V3 daily run"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/main
+          export BIST_EOD_CHECK_STATE="$RUNNER_TEMP/remote-engine-state.json"
+          git show FETCH_HEAD:data/engine_state_v3.json > "$BIST_EOD_CHECK_STATE"
+          python - <<'PY'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          from calendar_tr import is_session
+          from run_policy import eod_receipt_verified
+          state = json.loads(Path(os.environ["BIST_EOD_CHECK_STATE"]).read_text())
+          now = datetime.now(ZoneInfo("Europe/Istanbul"))
+          ok, expected, status = eod_receipt_verified(state.get("last_eod_date"), now, is_session)
+          if not ok:
+              raise SystemExit(f"EOD_NOT_VERIFIED last={state.get('last_eod_date')} expected={expected} status={status}")
+          print(f"EOD_RECEIPT_VERIFIED {expected}")
+          PY
       - name: Report runner capacity
         if: always()
         continue-on-error: true

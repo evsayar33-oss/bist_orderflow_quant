@@ -48,3 +48,24 @@ def eod_watchdog_status(last_eod_date, now, is_session):
         return "CURRENT", expected
     safe_window = minute < 10 * 60 or (expected == today and minute >= 18 * 60 + 15)
     return ("RECOVERY_ELIGIBLE" if safe_window else "STALE_EOD"), expected
+
+
+def scheduled_close_wait_seconds(event, now, is_session):
+    """Wait only for an unexpectedly early near-close scheduled run."""
+    from datetime import datetime, time
+    from math import ceil
+
+    if event != "schedule" or not is_session(now.date()):
+        return 0
+    close = datetime.combine(now.date(), time(18, 15), now.tzinfo)
+    wait = (close - now).total_seconds()
+    return ceil(wait) if 0 < wait <= 15 * 60 else 0
+
+
+def eod_receipt_verified(last_eod_date, now, is_session):
+    """Report remote proof separately from the success of a background refresh."""
+    status, expected = eod_watchdog_status(last_eod_date, now, is_session)
+    same_day_early = is_session(now.date()) and (10, 0) <= (now.hour, now.minute) < (18, 15)
+    if same_day_early:
+        return False, now.date(), "PRE_CLOSE_REFRESH"
+    return status == "CURRENT", expected, status

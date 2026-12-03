@@ -4,7 +4,7 @@ from datetime import datetime, date
 from zoneinfo import ZoneInfo
 from calendar_tr import is_session
 
-from run_policy import may_write_orders, may_send_routine_status, incomplete_monthly_review, eod_watchdog_status
+from run_policy import may_write_orders, may_send_routine_status, incomplete_monthly_review, eod_watchdog_status, scheduled_close_wait_seconds, eod_receipt_verified
 
 
 class RunPolicyTests(unittest.TestCase):
@@ -61,6 +61,42 @@ class RunPolicyTests(unittest.TestCase):
         self.assertIn("ref: main",workflow)
         self.assertIn("eod_watchdog_status(last,now,is_session)",workflow)
         self.assertIn("EOD_RECOVERY_PENDING",workflow)
+
+    def test_early_scheduler_wait_is_bounded_and_respects_the_session(self):
+        zone=ZoneInfo("Europe/Istanbul")
+        at=lambda h,m: datetime(2026,12,2,h,m,tzinfo=zone)
+        self.assertEqual(scheduled_close_wait_seconds("schedule",at(18,4),is_session),660)
+        self.assertEqual(scheduled_close_wait_seconds("schedule",at(17,10),is_session),0)
+        self.assertEqual(scheduled_close_wait_seconds("schedule",at(18,15),is_session),0)
+        self.assertEqual(scheduled_close_wait_seconds("workflow_dispatch",at(18,4),is_session),0)
+        self.assertEqual(scheduled_close_wait_seconds("schedule",
+            datetime(2026,12,5,18,4,tzinfo=zone),is_session),0)
+
+    def test_receipt_requires_same_due_session_and_not_a_preclose_refresh(self):
+        zone=ZoneInfo("Europe/Istanbul")
+        at=lambda h,m: datetime(2026,12,2,h,m,tzinfo=zone)
+        self.assertEqual(eod_receipt_verified("2026-12-01",at(18,4),is_session),
+                         (False,date(2026,12,2),"PRE_CLOSE_REFRESH"))
+        self.assertFalse(eod_receipt_verified("2026-12-01",at(18,16),is_session)[0])
+        self.assertTrue(eod_receipt_verified("2026-12-02",at(18,16),is_session)[0])
+        self.assertTrue(eod_receipt_verified("2026-12-01",at(9,10),is_session)[0])
+        self.assertFalse(eod_receipt_verified("2026-12-03",at(18,16),is_session)[0])
+
+    def test_failed_publication_is_not_green(self):
+        import os, subprocess, tempfile
+        from pathlib import Path
+        script = Path(__file__).resolve().parents[1] / "scripts/publish_daily_state.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name, body in {"git": 'case "$1" in diff) exit 1 ;; push) exit 42 ;; esac',
+                               "sleep": "exit 0"}.items():
+                command=root/name
+                command.write_text("#!/bin/sh\n"+body+"\n")
+                command.chmod(0o755)
+            result=subprocess.run(["bash",script],env={**os.environ,"PATH":tmp+":"+os.environ["PATH"]},
+                                  text=True,capture_output=True)
+            self.assertEqual(result.returncode,1)
+            self.assertIn("EOD_STATE_PUSH_FAILED",result.stdout)
 
     def test_truthy_refresh_is_safe(self):
         self.assertFalse(may_write_orders(1))
