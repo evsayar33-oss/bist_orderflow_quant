@@ -32,6 +32,7 @@ import pandas as pd  # noqa: E402
 import calendar_tr as cal  # noqa: E402
 import config as C  # noqa: E402
 import short_history_research  # noqa: E402
+import native_challenger  # noqa: E402
 import inflation as INF  # noqa: E402
 import market_data as MD  # noqa: E402
 import regime_model as RM  # noqa: E402
@@ -309,6 +310,10 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
         # replay into a live prediction. Intraday scans are not close forecasts.
         if not intraday:
             source_coverage["short_history_research"]=short_history_research.advance(state,all_names,research_hist,today,cal.add_sessions,cal.sessions_between)
+            try:
+                source_coverage["native_challenger"]=native_challenger.advance(state,all_names,research_hist,today,cal.add_sessions,cal.sessions_between)
+            except Exception as exc:
+                source_coverage["native_challenger"]={"status":"WAITING_NATIVE_RESEARCH","reason":type(exc).__name__}
             for ticker in extra:
                 state["short_history_research"]["assets"][ticker]["last_attempt"]=str(today.date())
     except Exception as exc:
