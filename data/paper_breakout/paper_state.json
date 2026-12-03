@@ -1,0 +1,101 @@
+{
+  "schema": "BOQ_PRICE_BREAKOUT_PAPER_V1",
+  "start": "2026-12-03",
+  "last_day": "2026-12-03",
+  "end_after": "2027-03-03",
+  "no_real_orders": true,
+  "initial_nav": 100000.0,
+  "books": {
+    "baseline_1pct": {
+      "cash": 100000.0,
+      "shares": {},
+      "pending": [
+        "YATAS",
+        "ALBRK",
+        "ESCOM",
+        "GOLTS",
+        "AKGRT"
+      ],
+      "last_signal_month": "2026-12",
+      "nav": 100000.0,
+      "peak": 100000.0,
+      "max_drawdown_pct": 0.0
+    },
+    "baseline_2pct": {
+      "cash": 100000.0,
+      "shares": {},
+      "pending": [
+        "YATAS",
+        "ALBRK",
+        "ESCOM",
+        "GOLTS",
+        "AKGRT"
+      ],
+      "last_signal_month": "2026-12",
+      "nav": 100000.0,
+      "peak": 100000.0,
+      "max_drawdown_pct": 0.0
+    },
+    "price_breakout_1pct": {
+      "cash": 100000.0,
+      "shares": {},
+      "pending": [
+        "AKSGY",
+        "OZKGY",
+        "ENTRA",
+        "PCILT",
+        "GOLTS"
+      ],
+      "last_signal_month": "2026-12",
+      "nav": 100000.0,
+      "peak": 100000.0,
+      "max_drawdown_pct": 0.0
+    },
+    "price_breakout_2pct": {
+      "cash": 100000.0,
+      "shares": {},
+      "pending": [
+        "AKSGY",
+        "OZKGY",
+        "ENTRA",
+        "PCILT",
+        "GOLTS"
+      ],
+      "last_signal_month": "2026-12",
+      "nav": 100000.0,
+      "peak": 100000.0,
+      "max_drawdown_pct": 0.0
+    }
+  },
+  "ledger": [
+    {
+      "day": "2026-12-03",
+      "book": "baseline_1pct",
+      "nav": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    },
+    {
+      "day": "2026-12-03",
+      "book": "baseline_2pct",
+      "nav": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    },
+    {
+      "day": "2026-12-03",
+      "book": "price_breakout_1pct",
+      "nav": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    },
+    {
+      "day": "2026-12-03",
+      "book": "price_breakout_2pct",
+      "nav": 100000.0,
+      "return_pct": 0.0,
+      "max_drawdown_pct": 0.0
+    }
+  ],
+  "trades": []
+}
