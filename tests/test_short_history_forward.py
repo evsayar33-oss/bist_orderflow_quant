@@ -25,7 +25,7 @@ class BistShortHistoryForward(unittest.TestCase):
         self.assertIsNone(completed_session(clock("2026-12-05")))
         self.assertEqual(completed_session(clock("2026-12-03")), date(2026, 12, 3))
 
-    def test_recorded_roster_uses_latest_as_of_and_no_future_listings(self):
+    def test_recorded_roster_keeps_prior_members_and_excludes_future_listings(self):
         with tempfile.TemporaryDirectory() as root:
             data = Path(root) / "data"
             (data / "monthly_snapshots").mkdir(parents=True)
@@ -34,7 +34,7 @@ class BistShortHistoryForward(unittest.TestCase):
                 "tarih": ["2026-11-30", "2026-11-30", "2026-12-07"],
                 "ticker": ["THYAO", "ASELS", "FUTURE"],
             }).to_csv(data / "monthly_snapshots/2026.csv.gz", index=False)
-            self.assertEqual(recorded_roster(root, date(2026,12,3)), (["ASELS", "THYAO"], "2026-11-30"))
+            self.assertEqual(recorded_roster(root, date(2026,12,3)), (["ASELS", "OLD", "THYAO"], "2026-11-30"))
 
     def test_one_batch_registers_short_contiguous_history_not_long_grid(self):
         calls = []

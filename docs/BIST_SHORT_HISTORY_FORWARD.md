@@ -7,7 +7,7 @@ portföyün aylık incelemesine veya yeniden dengeleme durumuna bağlı değildi
 Gerçek aynı gün kapanışı yoksa yeni sinyal kaydedilmez. Her seans en çok 16
 varlık tek Yahoo ayarlanmış günlük fiyat grubu ile sorgulanır. Bekleyen
 vadeleri çözmek için yer ayrılır; kalan yerler en uzun süredir denenmeyen
-isimlere döner. Evren en yeni kaydedilmiş BIST listesinden gelir. Bu liste
+isimlere döner. Evren son beş kayıtlı BIST listesinin birleşimidir; tek eksik liste eski isimleri kuyruktan atmaz. Bu evren
 eksiksiz güncel/pit üyeliği kanıtı değildir; veri tarihi rapordadır.
 Sonraki uygun seanslarda 5/21/63/126/252 kapanış momentumları ve tersleri
 temel araştırma kurallarını aynen kullanır. Eksik/eskimiş sağlayıcı kapanışı

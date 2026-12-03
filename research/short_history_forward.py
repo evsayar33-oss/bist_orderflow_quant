@@ -18,6 +18,7 @@ TZ = ZoneInfo("Europe/Istanbul")
 CLOSE_SAFE = time(18, 30)
 BATCH_SIZE = 16
 DUE_SLOTS = BATCH_SIZE // 2
+RECORDED_ROSTER_DATES = 5
 LOOKBACK_DAYS = max(WINDOWS) * 2 + 40
 SCHEMA = "BIST.short_history_forward.v1"
 RULE_IDS = tuple(f"mom_{n}{'_reverse' if reverse else ''}" for n in WINDOWS for reverse in (False, True))
@@ -53,8 +54,11 @@ def recorded_roster(root, session):
                     and day <= cutoff and isinstance(ticker, str)
                     and re.fullmatch(r"[A-Z0-9]{2,12}", ticker)):
                 dates.setdefault(day, set()).add(ticker)
-    freshest = max(dates, default=None)
-    return (sorted(dates[freshest]), freshest) if freshest else ([], None)
+    recent = sorted(dates)[-RECORDED_ROSTER_DATES:]
+    if not recent:
+        return [], None
+    # A partial monthly snapshot must not erase the existing research queue.
+    return sorted(set().union(*(dates[day] for day in recent))), recent[-1]
 
 
 def select_batch(state, roster, session, limit=BATCH_SIZE):
@@ -160,7 +164,7 @@ def tick(state, roster, roster_asof, now, download, *, observed_clock=None):
         "status": "OBSERVED_CURRENT_EXACT_CLOSES" if frames else "WAITING_CURRENT_SOURCE_CLOSE",
         "session": day, "captured_utc": actual_observed, "source": "YAHOO_BIST_ADJUSTED_DAILY",
         "provider_batch_calls": 1, "provider_error_type": error,
-        "universe_basis": "LATEST_RECORDED_LOCAL_ROSTER_NOT_PIT", "universe_asof": roster_asof,
+        "universe_basis": "RECENT_RECORDED_LOCAL_ROSTERS_UNION_NOT_PIT", "universe_asof": roster_asof,
         "universe_size": len(roster), "attempted_symbols": symbols,
         "exact_close_assets": len(frames), "waiting_current_close_assets": len(symbols) - len(frames),
         "research_only": True, "broker_orders": False, "paper_approved": False,
