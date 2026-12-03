@@ -7,14 +7,14 @@
     "secondary": "XU100"
   },
   "portfolio": {
-    "cash": 0.00013052309565385648,
+    "cash": 0.0,
     "positions": {
       "MNDRS": {
-        "value": 0.09005661922875195,
-        "cost_basis": 0.09780345162266027,
+        "value": 0.03919635445112325,
+        "cost_basis": 0.04375484227482856,
         "entry_date": "2026-09-30",
         "entry_px": 9.2,
-        "level": 0.9230995792426376,
+        "level": 0.8980626802773303,
         "peak": 1.0541970546984578,
         "missing": 0,
         "entry_pct": 99.61,
@@ -24,14 +24,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6872,
         "stop_level": null,
-        "last_close": 8.52
+        "last_close": 8.25
       },
       "ISFIN": {
-        "value": 0.07904659943712417,
+        "value": 0.07693869011880085,
         "cost_basis": 0.10162587582813618,
         "entry_date": "2026-09-30",
         "entry_px": 17.7,
-        "level": 0.7797690358819258,
+        "level": 0.7589751949250744,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 98.62,
@@ -41,14 +41,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6661,
         "stop_level": null,
-        "last_close": 13.77
+        "last_close": 13.87
       },
       "GOLTS": {
-        "value": 0.08528875375771655,
+        "value": 0.08309879976300394,
         "cost_basis": 0.10096265121249166,
         "entry_date": "2026-09-30",
         "entry_px": 256.25,
-        "level": 0.8468726702990905,
+        "level": 0.8251275737227833,
         "peak": 1.0087804878048783,
         "missing": 0,
         "entry_pct": 96.84,
@@ -58,14 +58,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.679,
         "stop_level": null,
-        "last_close": 218.9
+        "last_close": 208.7
       },
       "BESLR": {
-        "value": 0.08240184214917869,
-        "cost_basis": 0.09985460317028662,
+        "value": 0.04013252178551127,
+        "cost_basis": 0.04927533644702466,
         "entry_date": "2026-09-30",
         "entry_px": 10.99,
-        "level": 0.8272864788811484,
+        "level": 0.8164957856783508,
         "peak": 1.0243886126473667,
         "missing": 0,
         "entry_pct": 96.25,
@@ -75,14 +75,14 @@
         "entry_p_beat_all": 0.195,
         "entry_conf": 0.6703,
         "stop_level": null,
-        "last_close": 9.15
+        "last_close": 9.08
       },
       "ALBRK": {
-        "value": 0.08700923885083778,
+        "value": 0.08426157867660082,
         "cost_basis": 0.09957996463665791,
         "entry_date": "2026-10-02",
         "entry_px": 8.4,
-        "level": 0.8759523809523814,
+        "level": 0.8482907268170432,
         "peak": 1.0164245359160615,
         "missing": 0,
         "entry_pct": 75.93,
@@ -92,14 +92,14 @@
         "entry_p_beat_all": 0.416,
         "entry_conf": 0.5821,
         "stop_level": null,
-        "last_close": 7.67
+        "last_close": 7.36
       },
       "PCILT": {
-        "value": 0.07849337770245257,
+        "value": 0.07967794813640539,
         "cost_basis": 0.09955506964549875,
         "entry_date": "2026-10-02",
         "entry_px": 32.3,
-        "level": 0.7904178384893534,
+        "level": 0.8023463046778345,
         "peak": 1.0012383900928794,
         "missing": 0,
         "entry_pct": 86.67,
@@ -109,14 +109,14 @@
         "entry_p_beat_all": 0.437,
         "entry_conf": 0.614,
         "stop_level": null,
-        "last_close": 24.82
+        "last_close": 25.56
       },
       "MTRKS": {
-        "value": 0.05849811315659824,
+        "value": 0.058114833135916186,
         "cost_basis": 0.09953018087808736,
         "entry_date": "2026-10-02",
         "entry_px": 21.26,
-        "level": 0.5892154967632743,
+        "level": 0.5853549529679375,
         "peak": 1.0891849980884634,
         "missing": 0,
         "entry_pct": 76.3,
@@ -126,15 +126,15 @@
         "entry_p_beat_all": 0.416,
         "entry_conf": 0.5645,
         "stop_level": null,
-        "last_close": 12.28,
+        "last_close": 12.13,
         "dd_flag": true
       },
       "EPLAS": {
-        "value": 0.09028527133878435,
-        "cost_basis": 0.09950529833286784,
+        "value": 0.04036145927538961,
+        "cost_basis": 0.045054558036800536,
         "entry_date": "2026-10-02",
         "entry_px": 5.2,
-        "level": 0.9096153846153844,
+        "level": 0.8980804069119284,
         "peak": 1.0382478632478633,
         "missing": 0,
         "entry_pct": 97.04,
@@ -144,14 +144,14 @@
         "entry_p_beat_all": 0.459,
         "entry_conf": 0.6303,
         "stop_level": null,
-        "last_close": 4.95
+        "last_close": 5.45
       },
       "KFEIN": {
-        "value": 0.07008520029454277,
+        "value": 0.06580834752066318,
         "cost_basis": 0.09948042200828462,
         "entry_date": "2026-10-02",
         "entry_px": 6.45,
-        "level": 0.7062781902931167,
+        "level": 0.6631785369484579,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 92.22,
@@ -161,14 +161,15 @@
         "entry_p_beat_all": 0.453,
         "entry_conf": 0.5896,
         "stop_level": null,
-        "last_close": 4.49
+        "last_close": 4.77,
+        "dd_flag": true
       },
       "ASGYO": {
-        "value": 0.08760005565391787,
-        "cost_basis": 0.09945555190278255,
+        "value": 0.04013697149893193,
+        "cost_basis": 0.04610008084963488,
         "entry_date": "2026-10-02",
         "entry_px": 10.01,
-        "level": 0.883003542642096,
+        "level": 0.8728306907683392,
         "peak": 1.0,
         "missing": 0,
         "entry_pct": 89.81,
@@ -178,104 +179,48 @@
         "entry_p_beat_all": 0.437,
         "entry_conf": 0.625,
         "stop_level": null,
-        "last_close": 8.83
+        "last_close": 8.58
+      },
+      "ULUFA": {
+        "value": 0.10431955168277077,
+        "cost_basis": 0.10161416719486373,
+        "entry_date": "2026-12-03",
+        "entry_px": 1.37,
+        "level": 1.0291970802919708,
+        "peak": 1.0291970802919708,
+        "missing": 0,
+        "entry_pct": 73.9,
+        "entry_exp_real": 23.38,
+        "entry_exp_nominal": 56.39,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.413,
+        "entry_conf": 0.5704,
+        "stop_level": null,
+        "last_close": 1.41
+      },
+      "KZGYO": {
+        "value": 0.08516925701569507,
+        "cost_basis": 0.08620823727616429,
+        "entry_date": "2026-12-03",
+        "entry_px": 14.62,
+        "level": 0.9904240766073872,
+        "peak": 1.0,
+        "missing": 0,
+        "entry_pct": 73.52,
+        "entry_exp_real": 23.38,
+        "entry_exp_nominal": 56.39,
+        "entry_hurdle": 31.33,
+        "entry_p_beat_all": 0.413,
+        "entry_conf": 0.5271,
+        "stop_level": null,
+        "last_close": 14.48
       }
     },
-    "pending": [
-      {
-        "ticker": "MNDRS",
-        "action": "REBAL",
-        "reason": "COHORT_WEIGHT",
-        "target_w": 0.05
-      },
-      {
-        "ticker": "BESLR",
-        "action": "REBAL",
-        "reason": "COHORT_WEIGHT",
-        "target_w": 0.05
-      },
-      {
-        "ticker": "EPLAS",
-        "action": "REBAL",
-        "reason": "COHORT_WEIGHT",
-        "target_w": 0.05
-      },
-      {
-        "ticker": "ASGYO",
-        "action": "REBAL",
-        "reason": "COHORT_WEIGHT",
-        "target_w": 0.05
-      },
-      {
-        "ticker": "ULUFA",
-        "action": "BUY",
-        "reason": "NEW_ENTRY",
-        "target_w": 0.125,
-        "stop_pct": null,
-        "entry_pct": 73.9,
-        "entry_conf": 0.5704,
-        "entry_exp_real": 23.38,
-        "entry_exp_nominal": 56.39,
-        "entry_hurdle": 31.33,
-        "entry_p_beat_all": 0.413
-      },
-      {
-        "ticker": "KZGYO",
-        "action": "BUY",
-        "reason": "NEW_ENTRY",
-        "target_w": 0.125,
-        "stop_pct": null,
-        "entry_pct": 73.52,
-        "entry_conf": 0.5271,
-        "entry_exp_real": 23.38,
-        "entry_exp_nominal": 56.39,
-        "entry_hurdle": 31.33,
-        "entry_p_beat_all": 0.413
-      },
-      {
-        "ticker": "GSDDE",
-        "action": "BUY",
-        "reason": "NEW_ENTRY",
-        "target_w": 0.05,
-        "stop_pct": null,
-        "entry_pct": 60.38,
-        "entry_conf": 0.5325,
-        "entry_exp_real": 23.26,
-        "entry_exp_nominal": 56.24,
-        "entry_hurdle": 31.33,
-        "entry_p_beat_all": 0.403
-      },
-      {
-        "ticker": "ANSGR",
-        "action": "BUY",
-        "reason": "NEW_ENTRY",
-        "target_w": 0.05,
-        "stop_pct": null,
-        "entry_pct": 68.76,
-        "entry_conf": 0.5621,
-        "entry_exp_real": 23.26,
-        "entry_exp_nominal": 56.24,
-        "entry_hurdle": 31.33,
-        "entry_p_beat_all": 0.403
-      },
-      {
-        "ticker": "NTGAZ",
-        "action": "BUY",
-        "reason": "NEW_ENTRY",
-        "target_w": 0.05,
-        "stop_pct": null,
-        "entry_pct": 69.14,
-        "entry_conf": 0.5617,
-        "entry_exp_real": 23.26,
-        "entry_exp_nominal": 56.24,
-        "entry_hurdle": 31.33,
-        "entry_p_beat_all": 0.403
-      }
-    ],
+    "pending": [],
     "last_rebalance_month": "2026-12",
     "start_date": "2026-09-28",
-    "nav": 0.8088955946655589,
-    "last_date": "2026-11-30",
+    "nav": 0.7972163130608123,
+    "last_date": "2026-12-03",
     "cohorts": [
       {
         "month": "2026-09",
@@ -578,11 +523,11 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9969,
-      "NEUTRAL": 0.0023,
-      "RISK_ON": 0.0008
+      "RISK_OFF": 0.9928,
+      "NEUTRAL": 0.0071,
+      "RISK_ON": 0.0001
     },
-    "p_risk_off": 0.9969,
+    "p_risk_off": 0.9928,
     "degraded": false,
     "params": {
       "K": 3,
@@ -686,7 +631,7 @@
       "RISK_OFF",
       "RISK_OFF"
     ],
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "persistence": 0.9252,
     "source": "hmm_yfinance",
     "state_stats": {
@@ -708,55 +653,55 @@
   "autonomy_guard": {
     "version": "2.0.0",
     "mode": "WATCH",
-    "watch_streak": 11,
+    "watch_streak": 12,
     "severe_streak": 0,
     "healthy_streak": 0,
     "feature_baseline": {
       "change_pct": {
-        "median": -2.04170576217348,
-        "q25": -3.8133798283695515,
-        "q75": -0.1563694329134937,
-        "mad": 1.8168183723775257,
-        "n": 586
+        "median": -2.0111341808586087,
+        "q25": -3.7606413320053447,
+        "q75": -0.148550961267819,
+        "mad": 1.7974911605524522,
+        "n": 579
       },
       "log_value_traded": {
-        "median": 17.124588863856637,
-        "q25": 16.132466638678743,
-        "q75": 18.348353223440796,
-        "mad": 1.086463172718889,
-        "n": 586
+        "median": 17.114861423854524,
+        "q25": 16.11870564172056,
+        "q75": 18.33471419985071,
+        "mad": 1.0882442390549125,
+        "n": 579
       }
     },
     "reason": "PERFORMANCE_DRIFT+REGIME_STRESS",
     "last_transition": "2026-11-17T23:06:08.827717+00:00",
-    "last_evaluation": "2026-12-01T06:02:21.884005+00:00",
+    "last_evaluation": "2026-12-03T17:27:24.636381+00:00",
     "self_test": {
       "passed": true,
       "cases": 16,
       "passed_cases": 16,
-      "timestamp": "2026-12-01T06:02:21.882160+00:00"
+      "timestamp": "2026-12-03T17:27:24.634364+00:00"
     },
-    "drift_score": 0.0919,
+    "drift_score": 0.0968,
     "performance_drift": 0.5,
     "performance_detail": {
-      "nav_drawdown_pct": -19.28
+      "nav_drawdown_pct": -20.44
     },
-    "ops_score": 94.15,
-    "regime_stress": 0.8117,
+    "ops_score": 94.07,
+    "regime_stress": 0.8935,
     "exposure_multiplier": 0.6,
     "pct_cutoff_add": 3.0,
     "block_new_entries": false
   },
   "inflation": {
-    "last_month": "2026-10-01",
-    "yoy_pct": 29.76,
-    "ann6m_pct": 23.74,
-    "expected_12m_pct": 26.75,
+    "last_month": "2026-11-01",
+    "yoy_pct": 30.08,
+    "ann6m_pct": 22.26,
+    "expected_12m_pct": 26.17,
     "is_proxy": false,
     "source": "evds",
     "tried": {
       "manual": "unavailable",
-      "evds": "ok (last 2026-10)",
+      "evds": "ok (last 2026-11)",
       "fred": "error: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
       "dbnomics": "ok (last 2025-07)",
       "cache": "ok (last 2026-10)"
@@ -1410,32 +1355,32 @@
   "performance": {
     "nav": {
       "start": "2026-09-28",
-      "end": "2026-11-30",
-      "days": 44,
-      "total_return_pct": -19.11,
-      "cagr_pct": -70.76,
+      "end": "2026-12-03",
+      "days": 45,
+      "total_return_pct": -20.28,
+      "cagr_pct": -71.47,
       "max_drawdown_pct": -20.83,
-      "ann_vol_pct": 31.12,
-      "avg_exposure_pct": 95.0,
-      "xu100_total_pct": -14.69,
-      "xu100_cagr_pct": -60.19,
-      "excess_vs_xu100_cagr_pp": -10.57,
-      "cpi_total_pct": 2.58,
-      "real_total_pct": -21.14,
-      "real_cagr_pct": -74.77,
+      "ann_vol_pct": 30.86,
+      "avg_exposure_pct": 95.1,
+      "xu100_total_pct": -13.54,
+      "xu100_cagr_pct": -55.29,
+      "excess_vs_xu100_cagr_pp": -16.18,
+      "cpi_total_pct": 3.72,
+      "real_total_pct": -23.14,
+      "real_cagr_pct": -76.69,
       "benchmarks_total_pct": {
-        "cpi": 2.58,
-        "usd": 4.25,
-        "gold": -8.79,
-        "deposit": 4.63,
-        "xu100": -13.09,
-        "floor": 4.63,
-        "hurdle": 4.63
+        "cpi": 3.72,
+        "usd": 4.45,
+        "gold": -6.08,
+        "deposit": 4.86,
+        "xu100": -13.54,
+        "floor": 4.86,
+        "hurdle": 4.86
       },
-      "usd_total_pct": -22.01,
-      "usd_cagr_pct": -76.34,
+      "usd_total_pct": -23.27,
+      "usd_cagr_pct": -76.91,
       "usd_max_drawdown_pct": -23.44,
-      "xu100_usd_cagr_pct": -67.79
+      "xu100_usd_cagr_pct": -63.81
     },
     "lots": {
       "closed_lots": 1,
@@ -1458,54 +1403,64 @@
     },
     "open_positions": {
       "MNDRS": {
-        "w": 0.1113,
-        "ret_pct": -7.69,
+        "w": 0.0492,
+        "ret_pct": -10.19,
         "since": "2026-09-30"
       },
       "ISFIN": {
-        "w": 0.0977,
-        "ret_pct": -22.02,
+        "w": 0.0965,
+        "ret_pct": -24.1,
         "since": "2026-09-30"
       },
       "GOLTS": {
-        "w": 0.1054,
-        "ret_pct": -15.31,
+        "w": 0.1042,
+        "ret_pct": -17.49,
         "since": "2026-09-30"
       },
       "BESLR": {
-        "w": 0.1019,
-        "ret_pct": -17.27,
+        "w": 0.0503,
+        "ret_pct": -18.35,
         "since": "2026-09-30"
       },
       "ALBRK": {
-        "w": 0.1076,
-        "ret_pct": -12.4,
+        "w": 0.1057,
+        "ret_pct": -15.17,
         "since": "2026-10-02"
       },
       "PCILT": {
-        "w": 0.097,
-        "ret_pct": -20.96,
+        "w": 0.0999,
+        "ret_pct": -19.77,
         "since": "2026-10-02"
       },
       "MTRKS": {
-        "w": 0.0723,
-        "ret_pct": -41.08,
+        "w": 0.0729,
+        "ret_pct": -41.46,
         "since": "2026-10-02"
       },
       "EPLAS": {
-        "w": 0.1116,
-        "ret_pct": -9.04,
+        "w": 0.0506,
+        "ret_pct": -10.19,
         "since": "2026-10-02"
       },
       "KFEIN": {
-        "w": 0.0866,
-        "ret_pct": -29.37,
+        "w": 0.0825,
+        "ret_pct": -33.68,
         "since": "2026-10-02"
       },
       "ASGYO": {
-        "w": 0.1083,
-        "ret_pct": -11.7,
+        "w": 0.0503,
+        "ret_pct": -12.72,
         "since": "2026-10-02"
+      },
+      "ULUFA": {
+        "w": 0.1309,
+        "ret_pct": 2.92,
+        "since": "2026-12-03"
+      },
+      "KZGYO": {
+        "w": 0.1068,
+        "ret_pct": -0.96,
+        "since": "2026-12-03"
       }
     }
   },
@@ -1665,17 +1620,17 @@
   "last_run": {
     "date": "2026-12-03",
     "status": "OK",
-    "fingerprint": "6091.8600|4977047065",
-    "mode": "REFRESH",
+    "fingerprint": "6253.0900|3914629612",
+    "mode": "EOD",
     "monthly_review": false,
-    "utc": "2026-12-03T07:04:28.061153Z"
+    "utc": "2026-12-03T17:27:24.678997Z"
   },
   "data_quality": {
     "ok": true,
-    "score": 92.0,
-    "rows": 584,
+    "score": 92.1,
+    "rows": 579,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1325,
+    "recommended_missing_rate": 0.1313,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1693,22 +1648,22 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 584
+      "rows": 579
     }
   },
   "cash_rate": {
     "series": "TP.APIFON4",
     "source": "evds",
     "last_month": "2026-12-01",
-    "net_yield_pct": 31.39
+    "net_yield_pct": 31.45
   },
   "hurdles": {
-    "cpi": 26.75,
-    "usd": 24.12,
-    "gold": 24.12,
-    "deposit": 31.39,
-    "hurdle": 31.39,
-    "floor": 31.39,
+    "cpi": 26.17,
+    "usd": 24.14,
+    "gold": 24.14,
+    "deposit": 31.45,
+    "hurdle": 31.45,
+    "floor": 31.45,
     "binding": "deposit",
     "mode": "max",
     "edge": 3.0
@@ -1771,7 +1726,7 @@
       }
     ]
   },
-  "last_eod_date": "2026-11-30",
+  "last_eod_date": "2026-12-03",
   "health": {
     "date": "2026-12-03",
     "overall": "UYARI",
@@ -1780,14 +1735,14 @@
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 584 hisse döndürdü",
-        "value": 584
+        "msg": "TradingView 579 hisse döndürdü",
+        "value": 579
       },
       {
         "key": "cpi",
         "name": "Veri: TÜFE",
         "status": "OK",
-        "msg": "resmî TÜFE (evds, son ay 2026-10-01)",
+        "msg": "resmî TÜFE (evds, son ay 2026-11-01)",
         "value": "OK"
       },
       {
@@ -1800,9 +1755,9 @@
       {
         "key": "run",
         "name": "Günlük çalışma",
-        "status": "UYARI",
-        "msg": "son kapanış işlemi 2026-11-30 (3 iş günü önce)",
-        "value": 3
+        "status": "OK",
+        "msg": "son kapanış işlemi 2026-12-03 (0 iş günü önce)",
+        "value": 0
       },
       {
         "key": "review",
@@ -1880,17 +1835,32 @@
       {
         "key": "live",
         "name": "Canlı sonuç vs test",
-        "status": "BEKLEME",
-        "msg": "canlı geçmiş kısa (2.1 ay); 1 aydan sonra ölçülür",
-        "value": null
+        "status": "UYARI",
+        "msg": "2,2 aylık BIST100'e göre fark, testteki aynı süreli dönemlerin %9'inden iyi (betimsel; 2468 örtüşen pencere) (testin alt ucunda)",
+        "value": 9.0
       }
     ],
     "live_vs_test": {
-      "months": 2.1,
-      "live_ret_pct": -19.11,
-      "live_xu100_pct": null,
-      "status": "WAIT",
-      "reason": "MISSING_LIVE_BENCHMARK_ENDPOINT"
+      "months": 2.2,
+      "live_ret_pct": -20.28,
+      "live_xu100_pct": -13.54,
+      "n_overlapping_windows": 2468,
+      "n_nonoverlapping_approx": 53,
+      "comparison_basis": "BIST100_EXCESS_SAME_AGE_DESCRIPTIVE",
+      "bias_notice": "Backtest uses today's surviving liquid names; overlapping windows are not independent",
+      "band_ret_pct": {
+        "p10": -10.2,
+        "p50": 6.8,
+        "p90": 39.6
+      },
+      "live_excess_pp": -6.74,
+      "band_excess_pp": {
+        "p10": -6.3,
+        "p50": 3.5,
+        "p90": 19.1
+      },
+      "percentile": 9.0,
+      "status": "OK"
     },
     "win_rates": {
       "closed_lots": {
@@ -1932,8 +1902,8 @@
     },
     "red": [],
     "yellow": [
-      "Günlük çalışma",
-      "Yeni alım güvenlik kapısı"
+      "Yeni alım güvenlik kapısı",
+      "Canlı sonuç vs test"
     ]
   },
   "target_hunter": {
@@ -2019,11 +1989,11 @@
   "risk_exposure": 1.0,
   "capital_advice": {
     "min_tl": 80000.0,
-    "recommended_tl": 330000.0,
+    "recommended_tl": 320000.0,
     "max_tl": 48000000.0,
     "candidates": 30,
-    "median_price_tl": 8.95,
-    "max_price_tl": 214.2,
+    "median_price_tl": 8.93,
+    "max_price_tl": 208.7,
     "median_adv_tl": 31943305.0,
     "date": "2026-12-03"
   },
