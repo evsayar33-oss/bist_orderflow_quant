@@ -11,3 +11,10 @@ Long-horizon, monthly-rebalanced BIST portfolio whose objective is to beat Turki
 
 - Durum JSON'u → `short_history_research.assets`: tüm mevcut snapshot varlıkları, 5/21/63/126/252 seans momentum ve ters mantık için bağımsız, ileri tarihli 21 seanslık işaretsel gözlemler. Eksik mumlar tamamlanmış sayılmaz.
 - Normal 260 seans, likidite ve 30 hisselik kesit koşulu işlem/portföy için kalır. Araştırma için fazladan 20 varlık dönüşümlü sorgulanır; bunların verisi emir hesabına girmez. Kayıtlar brüt düzeltilmiş fiyat gözlemi, yürütülebilir PnL değil.
+
+
+## Araştırma kapsamı — ortak Superlab kontrolü
+
+- [Native research Actions](../../actions/workflows/native_strategy_research.yml): `research_scope.json` teknik, temel/olay, hesaplama, yön, işlem, sentez, bağımsız doğrulama ve kapasite boyutlarını ayırır. `IMPLEMENTATION_PRESENT_NOT_TEST_PROOF` gerçek test sonucu değildir.
+- Yerel veri yalnız kendi repo iş akışında; tek gerçek kaynak, sınırlı iş paketleri, mevcut guardian arşivi. PAPER ve LIVE onayından bağımsız.
+- BIST: 600 fiyat-hesaplama/sentez/yön/vade hücresi/varlık; 5/21/63 seans gerçek kapanış referansları ve iki maliyet. Bit maskesi ile tek kaynak girdisi. Bu ek hat portföyün reel getiri eşiği ve emirlerini değiştirmez.
