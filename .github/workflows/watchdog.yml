@@ -76,7 +76,7 @@ jobs:
                       if json.load(result).get('total_count'):
                           print('EOD_RECOVERY_PENDING: existing producer is active; receipt not yet verified')
                           raise SystemExit(0)
-              req=urllib.request.Request(endpoint+'/dispatches',data=b'{"ref":"main"}',method='POST',headers=headers)
+              req=urllib.request.Request(endpoint+'/dispatches',data=b'{"ref":"main","inputs":{"eod_recovery":"true"}}',method='POST',headers=headers)
               with urllib.request.urlopen(req,timeout=15) as result:
                   print(f'EOD_RECOVERY_PENDING: dispatch HTTP {result.status}; receipt not yet verified')
               raise SystemExit(0)
