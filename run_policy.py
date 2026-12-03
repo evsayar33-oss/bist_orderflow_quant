@@ -66,4 +66,6 @@ def eod_receipt_verified(last_eod_date, now, is_session):
     """Report remote proof separately from the success of a background refresh."""
     status, expected = eod_watchdog_status(last_eod_date, now, is_session)
     same_day_early = is_session(now.date()) and (10, 0) <= (now.hour, now.minute) < (18, 15)
-    return status == "CURRENT" and not same_day_early, expected, status
+    if same_day_early:
+        return False, now.date(), "PRE_CLOSE_REFRESH"
+    return status == "CURRENT", expected, status

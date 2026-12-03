@@ -75,7 +75,8 @@ class RunPolicyTests(unittest.TestCase):
     def test_receipt_requires_same_due_session_and_not_a_preclose_refresh(self):
         zone=ZoneInfo("Europe/Istanbul")
         at=lambda h,m: datetime(2026,12,2,h,m,tzinfo=zone)
-        self.assertFalse(eod_receipt_verified("2026-12-01",at(18,4),is_session)[0])
+        self.assertEqual(eod_receipt_verified("2026-12-01",at(18,4),is_session),
+                         (False,date(2026,12,2),"PRE_CLOSE_REFRESH"))
         self.assertFalse(eod_receipt_verified("2026-12-01",at(18,16),is_session)[0])
         self.assertTrue(eod_receipt_verified("2026-12-02",at(18,16),is_session)[0])
         self.assertTrue(eod_receipt_verified("2026-12-01",at(9,10),is_session)[0])
