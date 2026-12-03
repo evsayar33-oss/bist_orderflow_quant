@@ -758,7 +758,7 @@
       "manual": "unavailable",
       "evds": "ok (last 2026-10)",
       "fred": "error: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=60)",
-      "dbnomics": "error: 429 Client Error: Too Many Requests for url: https://api.db.nomics.world/v22/series/OECD/MEI/TUR.CPALTT01.IXOB.M?observa",
+      "dbnomics": "ok (last 2025-07)",
       "cache": "ok (last 2026-10)"
     },
     "status": "OK"
@@ -1663,19 +1663,19 @@
     "cash_target": 0.0
   },
   "last_run": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "status": "OK",
     "fingerprint": "6091.8600|4977047065",
     "mode": "REFRESH",
     "monthly_review": false,
-    "utc": "2026-12-02T15:09:05.371103Z"
+    "utc": "2026-12-03T07:04:28.061153Z"
   },
   "data_quality": {
     "ok": true,
-    "score": 92.2,
-    "rows": 574,
+    "score": 92.0,
+    "rows": 584,
     "invalid_rows": 0,
-    "recommended_missing_rate": 0.1307,
+    "recommended_missing_rate": 0.1325,
     "fetch": {
       "source": "tradingview",
       "fields": {
@@ -1693,7 +1693,7 @@
         "div_yield": "dividends_yield_current",
         "shares": "total_shares_outstanding_fundamental"
       },
-      "rows": 574
+      "rows": 584
     }
   },
   "cash_rate": {
@@ -1704,8 +1704,8 @@
   },
   "hurdles": {
     "cpi": 26.75,
-    "usd": 24.15,
-    "gold": 24.15,
+    "usd": 24.12,
+    "gold": 24.12,
     "deposit": 31.39,
     "hurdle": 31.39,
     "floor": 31.39,
@@ -1773,15 +1773,15 @@
   },
   "last_eod_date": "2026-11-30",
   "health": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "overall": "UYARI",
     "checks": [
       {
         "key": "scan",
         "name": "Veri: hisse taraması",
         "status": "OK",
-        "msg": "TradingView 574 hisse döndürdü",
-        "value": 574
+        "msg": "TradingView 584 hisse döndürdü",
+        "value": 584
       },
       {
         "key": "cpi",
@@ -1800,9 +1800,9 @@
       {
         "key": "run",
         "name": "Günlük çalışma",
-        "status": "OK",
-        "msg": "son kapanış işlemi 2026-11-30 (2 iş günü önce)",
-        "value": 2
+        "status": "UYARI",
+        "msg": "son kapanış işlemi 2026-11-30 (3 iş günü önce)",
+        "value": 3
       },
       {
         "key": "review",
@@ -1874,8 +1874,8 @@
         "key": "model_age",
         "name": "Model güncelliği",
         "status": "OK",
-        "msg": "model 30 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
-        "value": 30
+        "msg": "model 0 gün önce yeniden eğitildi (her ayın 2'sinde otomatik)",
+        "value": 0
       },
       {
         "key": "live",
@@ -1907,23 +1907,23 @@
       },
       "hit_nominal_pct": {
         "live": null,
-        "test": 90.3
+        "test": 88.3
       },
       "hit_beat_xu100_pct": {
         "live": null,
-        "test": 62.1
+        "test": 60.0
       },
       "hit_beat_cpi_pct": {
         "live": null,
-        "test": 62.5
+        "test": 57.9
       },
       "hit_beat_all_pct": {
         "live": null,
-        "test": 43.8
+        "test": 40.0
       },
       "avg_nominal_pct": {
         "live": null,
-        "test": 66.69
+        "test": 58.18
       },
       "avg_months_held": {
         "live": null,
@@ -1932,6 +1932,7 @@
     },
     "red": [],
     "yellow": [
+      "Günlük çalışma",
       "Yeni alım güvenlik kapısı"
     ]
   },
@@ -2021,10 +2022,10 @@
     "recommended_tl": 330000.0,
     "max_tl": 48000000.0,
     "candidates": 30,
-    "median_price_tl": 8.93,
+    "median_price_tl": 8.95,
     "max_price_tl": 214.2,
     "median_adv_tl": 31943305.0,
-    "date": "2026-12-02"
+    "date": "2026-12-03"
   },
   "history_recovery_cursor": 144
 }
