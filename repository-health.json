@@ -1,11 +1,11 @@
 {
   "repository": "evsayar33-oss/bist_orderflow_quant",
-  "observed_at": "2026-12-02T02:04:12.251512+00:00",
+  "observed_at": "2026-12-03T06:59:10.071628+00:00",
   "metrics": {
-    "repository_bytes": 21425152,
+    "repository_bytes": 21769216,
     "cache_bytes": 0,
-    "artifact_bytes": 121613,
-    "artifact_count": 31,
+    "artifact_bytes": 127247,
+    "artifact_count": 32,
     "release_count": 0,
     "release_asset_bytes": 0
   },
