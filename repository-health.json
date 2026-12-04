@@ -1,11 +1,11 @@
 {
   "repository": "evsayar33-oss/bist_orderflow_quant",
-  "observed_at": "2026-12-04T14:40:50.430725+00:00",
+  "observed_at": "2026-12-04T16:40:58.518329+00:00",
   "metrics": {
-    "repository_bytes": 22282240,
+    "repository_bytes": 22285312,
     "cache_bytes": 0,
-    "artifact_bytes": 140993,
-    "artifact_count": 35,
+    "artifact_bytes": 148456,
+    "artifact_count": 36,
     "release_count": 0,
     "release_asset_bytes": 0
   },
@@ -14,6 +14,14 @@
   "repaired": [],
   "archives": [],
   "billing_quota": "unknown: account billing permission required",
+  "cache_inventory": {
+    "listed_bytes": 0,
+    "listed_count": 0,
+    "usage_bytes": 0,
+    "difference_bytes": 0,
+    "status": "MATCHED",
+    "families": {}
+  },
   "archive_candidates": 0,
   "archive_pending": 0,
   "workflow_states": {
@@ -33,6 +41,10 @@
     ".github/workflows/research_coverage_ci.yml": "active",
     ".github/workflows/variant_lab.yml": "active",
     ".github/workflows/watchdog.yml": "active"
+  },
+  "archive_restore": {
+    "status": "NO_ELIGIBLE",
+    "eligible_count": 0
   },
   "operational_warning_budgets": {
     "repository_bytes": 734003200,
