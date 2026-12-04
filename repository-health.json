@@ -1,8 +1,8 @@
 {
   "repository": "evsayar33-oss/bist_orderflow_quant",
-  "observed_at": "2026-12-04T17:37:59.034196+00:00",
+  "observed_at": "2026-12-04T20:16:09.866611+00:00",
   "metrics": {
-    "repository_bytes": 22306816,
+    "repository_bytes": 22332416,
     "cache_bytes": 0,
     "artifact_bytes": 148456,
     "artifact_count": 36,
@@ -27,6 +27,7 @@
   "workflow_states": {
     ".github/workflows/backtest_optimization.yml": "active",
     ".github/workflows/bist_short_history_forward.yml": "active",
+    ".github/workflows/critical_incidents.yml": "active",
     ".github/workflows/daily_audit.yml": "active",
     ".github/workflows/daily_scan.yml": "active",
     ".github/workflows/diag_export.yml": "active",
