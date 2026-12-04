@@ -523,12 +523,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9227,
-      "NEUTRAL": 0.0306,
-      "RISK_ON": 0.0467
+      "RISK_OFF": 0.9928,
+      "NEUTRAL": 0.0071,
+      "RISK_ON": 0.0001
     },
-    "p_risk_off": 0.9227,
-    "degraded": true,
+    "p_risk_off": 0.9928,
+    "degraded": false,
     "params": {
       "K": 3,
       "means": [
@@ -617,8 +617,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.28,
-    "exp_mkt_12m_pct": 22.44,
+    "exp_mkt_5d_pct": 0.262,
+    "exp_mkt_12m_pct": 22.39,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -631,9 +631,9 @@
       "RISK_OFF",
       "RISK_OFF"
     ],
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-03",
     "persistence": 0.9252,
-    "source": "hmm_propagated",
+    "source": "hmm_yfinance",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -1397,7 +1397,9 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0
+      "hit_beat_all_pct": 0.0,
+      "hit_beat_xu100_pct": 0.0,
+      "avg_xu_excess_pct": -3.67
     },
     "open_positions": {
       "MNDRS": {
@@ -1621,7 +1623,7 @@
     "fingerprint": "6408.6800|3342733951",
     "mode": "REFRESH",
     "monthly_review": false,
-    "utc": "2026-12-04T22:43:33.384645Z"
+    "utc": "2026-12-04T23:37:34.179940Z"
   },
   "data_quality": {
     "ok": true,
