@@ -523,12 +523,12 @@
   "regime": {
     "label": "RISK_OFF",
     "probs": {
-      "RISK_OFF": 0.9928,
-      "NEUTRAL": 0.0071,
-      "RISK_ON": 0.0001
+      "RISK_OFF": 0.9191,
+      "NEUTRAL": 0.0353,
+      "RISK_ON": 0.0456
     },
-    "p_risk_off": 0.9928,
-    "degraded": false,
+    "p_risk_off": 0.9191,
+    "degraded": true,
     "params": {
       "K": 3,
       "means": [
@@ -617,8 +617,8 @@
       "fit_date": "2026-11-27"
     },
     "last_fit": "2026-11-27",
-    "exp_mkt_5d_pct": 0.262,
-    "exp_mkt_12m_pct": 22.39,
+    "exp_mkt_5d_pct": 0.28,
+    "exp_mkt_12m_pct": 22.43,
     "argmax_history": [
       "RISK_OFF",
       "RISK_OFF",
@@ -633,7 +633,7 @@
     ],
     "as_of": "2026-12-03",
     "persistence": 0.9252,
-    "source": "hmm_yfinance",
+    "source": "hmm_propagated",
     "state_stats": {
       "RISK_OFF": {
         "mean_daily_ret_pct": 0.0387,
@@ -1370,17 +1370,17 @@
       "real_cagr_pct": -77.07,
       "benchmarks_total_pct": {
         "cpi": 3.72,
-        "usd": 4.63,
-        "gold": -4.63,
+        "usd": 4.68,
+        "gold": -4.59,
         "deposit": 4.94,
         "xu100": -13.54,
         "floor": 4.94,
         "hurdle": 4.94
       },
-      "usd_total_pct": -23.93,
-      "usd_cagr_pct": -77.49,
-      "usd_max_drawdown_pct": -24.05,
-      "xu100_usd_cagr_pct": -62.95
+      "usd_total_pct": -23.96,
+      "usd_cagr_pct": -77.54,
+      "usd_max_drawdown_pct": -24.08,
+      "xu100_usd_cagr_pct": -63.04
     },
     "lots": {
       "closed_lots": 1,
@@ -1397,9 +1397,7 @@
       "hit_beat_usd_pct": 0.0,
       "hit_beat_gold_pct": 0.0,
       "hit_beat_deposit_pct": 0.0,
-      "hit_beat_all_pct": 0.0,
-      "hit_beat_xu100_pct": 0.0,
-      "avg_xu_excess_pct": -3.67
+      "hit_beat_all_pct": 0.0
     },
     "open_positions": {
       "MNDRS": {
@@ -1623,7 +1621,7 @@
     "fingerprint": "6408.6800|3342733951",
     "mode": "REFRESH",
     "monthly_review": false,
-    "utc": "2026-12-04T23:37:34.179940Z"
+    "utc": "2026-12-05T00:58:04.092948Z"
   },
   "data_quality": {
     "ok": true,
@@ -1659,8 +1657,8 @@
   },
   "hurdles": {
     "cpi": 26.17,
-    "usd": 24.29,
-    "gold": 24.29,
+    "usd": 24.37,
+    "gold": 24.37,
     "deposit": 31.45,
     "hurdle": 31.45,
     "floor": 31.45,
