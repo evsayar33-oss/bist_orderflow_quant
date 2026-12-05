@@ -40,12 +40,15 @@ def validate_market_frame(df: pd.DataFrame, min_rows: int = C.MIN_CROSS_SECTION)
     out = out.drop_duplicates(subset=["ticker"], keep="last")
 
     o, h, l, c = (out[k].to_numpy(dtype=float) for k in ("open", "high", "low", "close"))
+    volume, traded = (out[k].to_numpy(dtype=float) for k in ("volume", "value_traded"))
+    valid_ticker = out["ticker"].map(lambda ticker: isinstance(ticker, str) and bool(ticker.strip()))
     bad = ~np.isfinite(o) | ~np.isfinite(h) | ~np.isfinite(l) | ~np.isfinite(c)
+    bad |= ~valid_ticker.to_numpy(dtype=bool)
     with np.errstate(invalid="ignore"):
         bad |= (o <= 0) | (h <= 0) | (l <= 0) | (c <= 0) | (h < l)
         bad |= (h < np.maximum(o, c) * 0.999) | (l > np.minimum(o, c) * 1.001)
         bad |= ~np.isfinite(out["change_pct"].to_numpy(dtype=float))
-        bad |= out["value_traded"].to_numpy(dtype=float) < 0
+        bad |= ~np.isfinite(volume) | ~np.isfinite(traded) | (volume < 0) | (traded < 0)
     invalid = int(bad.sum())
     out = out.loc[~bad].copy()
     if out.empty:
