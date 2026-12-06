@@ -37,19 +37,28 @@ def validate_market_frame(df: pd.DataFrame, min_rows: int = C.MIN_CROSS_SECTION)
     for c in REQUIRED + RECOMMENDED:
         if c in out.columns and c not in ("ticker", "sector"):
             out[c] = pd.to_numeric(out[c], errors="coerce")
-    out = out.drop_duplicates(subset=["ticker"], keep="last")
-
+    # Equivalent repeated rows carry no extra evidence. Conflicting rows for
+    # one ticker cannot be resolved by provider response order.
+    out = out.drop_duplicates()
+    conflicts = out["ticker"].duplicated(keep=False)
+    conflict_tickers = int(out.loc[conflicts, "ticker"].nunique())
     o, h, l, c = (out[k].to_numpy(dtype=float) for k in ("open", "high", "low", "close"))
-    bad = ~np.isfinite(o) | ~np.isfinite(h) | ~np.isfinite(l) | ~np.isfinite(c)
+    valid_ticker = out["ticker"].map(lambda x: isinstance(x, str) and x.isascii()
+                                     and x.isalnum() and x == x.upper()).to_numpy(dtype=bool)
+    bad = (~np.isfinite(o) | ~np.isfinite(h) | ~np.isfinite(l) | ~np.isfinite(c)
+           | ~valid_ticker | conflicts.to_numpy())
     with np.errstate(invalid="ignore"):
         bad |= (o <= 0) | (h <= 0) | (l <= 0) | (c <= 0) | (h < l)
         bad |= (h < np.maximum(o, c) * 0.999) | (l > np.minimum(o, c) * 1.001)
         bad |= ~np.isfinite(out["change_pct"].to_numpy(dtype=float))
-        bad |= out["value_traded"].to_numpy(dtype=float) < 0
+        for key in ("volume", "value_traded"):
+            value = out[key].to_numpy(dtype=float)
+            bad |= ~np.isfinite(value) | (value < 0)
     invalid = int(bad.sum())
     out = out.loc[~bad].copy()
     if out.empty:
-        return pd.DataFrame(), {"ok": False, "reason": "all_rows_invalid", "score": 0.0, "invalid_rows": invalid}
+        return pd.DataFrame(), {"ok": False, "reason": "all_rows_invalid", "score": 0.0, "invalid_rows": invalid,
+                                    "conflicting_tickers": conflict_tickers}
 
     rec_present = [k for k in RECOMMENDED if k in out.columns]
     rec_missing_rate = float(np.mean([out[k].isna().mean() for k in rec_present])) if rec_present else 1.0
@@ -64,6 +73,7 @@ def validate_market_frame(df: pd.DataFrame, min_rows: int = C.MIN_CROSS_SECTION)
         "score": score,
         "rows": int(len(out)),
         "invalid_rows": invalid,
+        "conflicting_tickers": conflict_tickers,
         "recommended_missing_rate": round(rec_missing_rate, 4),
     }
     if not summary["ok"]:
