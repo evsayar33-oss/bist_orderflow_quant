@@ -1,11 +1,11 @@
 {
   "repository": "evsayar33-oss/bist_orderflow_quant",
-  "observed_at": "2026-12-05T15:30:17.437897+00:00",
+  "observed_at": "2026-12-06T15:32:58.914693+00:00",
   "metrics": {
-    "repository_bytes": 22415360,
+    "repository_bytes": 22418432,
     "cache_bytes": 0,
-    "artifact_bytes": 157745,
-    "artifact_count": 38,
+    "artifact_bytes": 165577,
+    "artifact_count": 39,
     "release_count": 0,
     "release_asset_bytes": 0
   },
@@ -55,6 +55,6 @@
     "checkpoint_uncompressed_bytes": 603979776
   },
   "large_files": [],
-  "default_branch_commit_age_days": 0,
+  "default_branch_commit_age_days": 1,
   "status": "ok"
 }
