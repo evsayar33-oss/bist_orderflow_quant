@@ -79,6 +79,44 @@ class MonthlySourceCoverageTests(unittest.TestCase):
         pd.testing.assert_frame_equal(hist[universe[0]],full)
         self.assertNotIn(universe[-1],hist)
 
+    def test_single_yahoo_recovery_requires_exact_session_and_overlap(self):
+        from unittest.mock import patch
+        from market_data import recover_single_completed_history
+        days=pd.bdate_range("2025-01-01",periods=280)
+        raw=pd.DataFrame({"Open":10.,"High":11.,"Low":9.,"Close":10.,"Volume":100.},index=days)
+        previous=raw.rename(columns=str.lower).iloc[:-1]
+        with patch("yfinance.Ticker") as factory:
+            history=factory.return_value.history
+            history.return_value=raw
+            recovered=recover_single_completed_history("AAA","2025-01-01",days[-1],previous)
+            self.assertEqual(len(recovered),len(raw))
+            factory.assert_called_with("AAA.IS")
+            self.assertTrue(history.call_args.kwargs["auto_adjust"])
+            history.return_value=raw.iloc[:-1]
+            with self.assertRaisesRegex(ValueError,"EXACT_SESSION_MISSING"):
+                recover_single_completed_history("AAA","2025-01-01",days[-1],previous)
+            history.return_value=raw.assign(Close=10.5)
+            with self.assertRaisesRegex(ValueError,"OVERLAP_CONFLICT"):
+                recover_single_completed_history("AAA","2025-01-01",days[-1],previous)
+
+    def test_single_recovery_is_bounded_and_does_not_replace_on_error(self):
+        from main import recover_monthly_history
+        days=pd.bdate_range("2025-01-01",periods=280)
+        full=pd.DataFrame({"open":10.,"close":10.,"volume":100.},index=days)
+        universe=[f"X{i:03d}" for i in range(100)]
+        hist={universe[0]:full.iloc[:-2].copy()}
+        calls=[]
+        def single(ticker,start,today,previous):
+            calls.append(ticker)
+            if ticker==universe[1]:return full
+            raise ValueError("SINGLE_SOURCE_OVERLAP_CONFLICT")
+        audit=recover_monthly_history(hist,universe,days[-1],"2025-01-01",{},lambda *a,**kw:{},single)
+        self.assertEqual(len(calls),8)
+        self.assertEqual(audit["single_symbol_recovery"][universe[0]],"SINGLE_SOURCE_OVERLAP_CONFLICT")
+        self.assertEqual(audit["single_symbol_recovery"][universe[1]],"SOURCE_NATIVE_WHOLE_SERIES_RECOVERED")
+        pd.testing.assert_frame_equal(hist[universe[0]],full.iloc[:-2])
+        self.assertEqual(audit["recovered_factor_windows"],1)
+
     def test_native_download_limits_concurrent_requests(self):
         from unittest.mock import patch
         from market_data import download_history

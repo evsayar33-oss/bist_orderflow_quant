@@ -218,7 +218,7 @@ def factor_source_coverage(hist, universe, today, factor_date=None):
     return reasons
 
 
-def recover_monthly_history(hist, universe, today, start, state, loader):
+def recover_monthly_history(hist, universe, today, start, state, loader, single_loader=None):
     """Bounded same-provider retry of only absent/incomplete whole series."""
     # When the universe is below the gate (notably in focused unit probes),
     # retain exact-date per-symbol diagnostics so recovery can still be
@@ -231,6 +231,7 @@ def recover_monthly_history(hist, universe, today, start, state, loader):
     cursor=int(state.get("history_recovery_cursor",0) or 0)%max(1,len(pending))
     selected=(pending[cursor:]+pending[:cursor])[:48]
     recovery_error=None
+    single_attempts={}
     if len(universe)>=C.MIN_CROSS_SECTION and sum(v=="FACTOR_WINDOW_READY" for v in before.values())<C.MIN_CROSS_SECTION and selected:
         state["history_recovery_cursor"]=(cursor+len(selected))%len(pending)
         try:
@@ -247,6 +248,21 @@ def recover_monthly_history(hist, universe, today, start, state, loader):
             # from two downloads or replace an intact series with a shorter one.
             if not g.empty and (old is None or (len(g)>=len(old) and g.index[-1]>=old.index[-1])):
                 hist[t]=g
+        # The existing batch retry and common-session rules remain first.
+        # Only if they still cannot produce a sufficient cross-section,
+        # try at most eight source-native single-stock requests.
+        if single_loader is not None and common_factor_date(hist,universe,today) is None:
+            current=factor_source_coverage(hist,universe,today,pd.Timestamp(today).normalize())
+            for t in [t for t in selected if current[t]!="FACTOR_WINDOW_READY"][:8]:
+                try:
+                    candidate=single_loader(t,start,today,hist.get(t))
+                    hist[t]=candidate
+                    single_attempts[t]="SOURCE_NATIVE_WHOLE_SERIES_RECOVERED"
+                except Exception as exc:
+                    code=str(exc) if isinstance(exc,ValueError) and str(exc).startswith("SINGLE_SOURCE_") else type(exc).__name__
+                    single_attempts[t]=code
+                if common_factor_date(hist,universe,today) is not None:
+                    break
     else:
         selected=[]
     after_common_date=common_factor_date(hist,universe,today)
@@ -258,7 +274,8 @@ def recover_monthly_history(hist, universe, today, start, state, loader):
             "recovered_factor_windows":sum(before[t]!="FACTOR_WINDOW_READY" and after[t]=="FACTOR_WINDOW_READY" for t in universe),
             "factor_date":None if after_common_date is None else str(after_common_date.date()),
             "source_lag_sessions":None if after_common_date is None else cal.sessions_after_count(after_common_date,today),
-            "source":"YAHOO_ADJUSTED_WHOLE_SERIES_ONLY","recovery_error":recovery_error}
+            "source":"YAHOO_ADJUSTED_WHOLE_SERIES_ONLY","recovery_error":recovery_error,
+            "single_symbol_recovery":single_attempts}
 
 
 def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, guard, hist_fn, as_of=None,
@@ -284,7 +301,7 @@ def monthly_review(state, research, snap, today, index_close, cpi, cpi_stats, gu
     # Retry the original provider in smaller serial groups only on a live
     # monthly review. Injected/synthetic loaders retain their existing behavior.
     if hist_fn is MD.download_history:
-        source_coverage=recover_monthly_history(hist,universe,today,str(start.date()),state,hist_fn)
+        source_coverage=recover_monthly_history(hist,universe,today,str(start.date()),state,hist_fn,MD.recover_single_completed_history)
     else:
         factor_date=common_factor_date(hist,universe,today)
         counts=pd.Series(list(factor_source_coverage(hist,universe,today,factor_date).values())).value_counts()

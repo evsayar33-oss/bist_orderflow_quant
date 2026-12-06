@@ -18,3 +18,7 @@ Long-horizon, monthly-rebalanced BIST portfolio whose objective is to beat Turki
 - [Native research Actions](../../actions/workflows/native_strategy_research.yml): `research_scope.json` teknik, temel/olay, hesaplama, yön, işlem, sentez, bağımsız doğrulama ve kapasite boyutlarını ayırır. `IMPLEMENTATION_PRESENT_NOT_TEST_PROOF` gerçek test sonucu değildir.
 - Yerel veri yalnız kendi repo iş akışında; tek gerçek kaynak, sınırlı iş paketleri, mevcut guardian arşivi. PAPER ve LIVE onayından bağımsız.
 - BIST: 600 fiyat-hesaplama/sentez/yön/vade hücresi/varlık; 5/21/63 seans gerçek kapanış referansları ve iki maliyet. Bit maskesi ile tek kaynak girdisi. Bu ek hat portföyün reel getiri eşiği ve emirlerini değiştirmez.
+
+### Eaverse kaynak kurtarma yöntemi
+
+Mevcut sınırlı toplu Yahoo yeniden sorgusu yeterli ortak işlem kesitini oluşturamazsa, seçilmiş eksik hisselerin en fazla sekizi aynı Yahoo düzeltilmiş günlük seri ile tekil sorgulanır. Tam son seans, OHLCV, tarih sırası ve önceki örtüşen değerler doğrulanır; çelişki veya eksik kanıt eski seriyi değiştirmez. Veri kapsamı raporu tekil kurtarma sonucunu ayrıca gösterir. Portföy seçimi, eşikler ve normal veri yoluna dokunulmaz.

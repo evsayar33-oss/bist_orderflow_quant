@@ -185,6 +185,59 @@ def download_history(tickers: List[str], start: str, end: Optional[str] = None,
     return out
 
 
+def recover_single_completed_history(ticker, start, today, previous=None):
+    """Eaverse-style source-native secondary request after a failed bulk query.
+
+    Returns a whole adjusted Yahoo series, never a joined price series.
+    The exact completed session must be present. Any incompatible OHLCV
+    overlap is a research-visible conflict rather than silent replacement.
+    """
+    import yfinance as yf
+    today = pd.Timestamp(today).normalize()
+    fields = ["open", "high", "low", "close", "volume"]
+    raw = yf.Ticker(f"{ticker}.IS").history(start=start,
+                end=str((today + pd.Timedelta(days=1)).date()),
+                interval="1d", auto_adjust=True, actions=False, timeout=12)
+    if raw.empty:
+        raise ValueError("SINGLE_SOURCE_EMPTY")
+    g = raw.rename(columns=str.lower)[fields].copy()
+    if not isinstance(g.index, pd.DatetimeIndex):
+        if pd.api.types.is_numeric_dtype(g.index.dtype):
+            raise ValueError("SINGLE_SOURCE_INVALID_CLOCK")
+        g.index = pd.DatetimeIndex(pd.to_datetime(g.index, errors="raise"))
+    g.index = g.index.tz_localize(None).normalize()
+    if g.index.hasnans or not g.index.is_unique or not g.index.is_monotonic_increasing:
+        raise ValueError("SINGLE_SOURCE_INVALID_CLOCK")
+    g = g.loc[(g.index >= pd.Timestamp(start)) & (g.index <= today)].astype(float)
+    if today not in g.index:
+        raise ValueError("SINGLE_SOURCE_EXACT_SESSION_MISSING")
+    if len(g) < C.MIN_HISTORY_SESSIONS:
+        raise ValueError("SINGLE_SOURCE_INSUFFICIENT_HISTORY")
+    if (not np.isfinite(g.to_numpy()).all() or (g[fields[:4]] <= 0).any().any()
+            or (g.volume < 0).any()
+            or (g.high < g[["open", "close", "low"]].max(axis=1)*(1-1e-12)).any()
+            or (g.low > g[["open", "close", "high"]].min(axis=1)*(1+1e-12)).any()):
+        raise ValueError("SINGLE_SOURCE_INVALID_OHLCV")
+    if previous is not None and not previous.empty:
+        shared = g.index.intersection(previous.index)
+        comparable = [field for field in fields if field in previous.columns]
+        if len(shared) == 0 or not {"open","close","volume"}.issubset(comparable):
+            raise ValueError("SINGLE_SOURCE_OVERLAP_UNVERIFIED")
+        old = previous.loc[shared, comparable].to_numpy(dtype=float)
+        new = g.loc[shared, comparable].to_numpy(dtype=float)
+        valid = np.isfinite(old)
+        if not valid.all(axis=1).any():
+            raise ValueError("SINGLE_SOURCE_OVERLAP_UNVERIFIED")
+        volume_col = comparable.index("volume")
+        volume_ok = valid[:, volume_col]
+        if (not np.isclose(old[valid], new[valid], rtol=1e-12, atol=0).all()
+                or not np.array_equal(old[volume_ok, volume_col], new[volume_ok, volume_col])):
+            raise ValueError("SINGLE_SOURCE_OVERLAP_CONFLICT")
+        if len(g) < len(previous) or g.index[-1] < previous.index[-1]:
+            raise ValueError("SINGLE_SOURCE_SHORTER_HISTORY")
+    return g
+
+
 def download_index(start: str, end: Optional[str] = None) -> pd.Series:
     import yfinance as yf
     raw = yf.download(C.REGIME_TICKER_INDEX, start=start, end=end, interval="1d", auto_adjust=True, progress=False)
